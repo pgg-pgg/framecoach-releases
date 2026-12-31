@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameCoach (一格摄影教练) — Privacy Policy &amp; Open-Source Licenses</title>
+  <style>
+    :root {
+      --ink: #000000;
+      --obsidian: #111113;
+      --smoke: #18181b;
+      --ivory: #f5f5f7;
+      --muted: #98989f;
+      --border: rgba(245, 245, 247, 0.11);
+      --amber: #f5c842;
+      --mint: #32d74b;
+      --coral: #eb423b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", "PingFang TC",
+                   "Hiragino Sans", "Apple SD Gothic Neo", "Noto Sans CJK SC", system-ui, sans-serif;
+      line-height: 1.68;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 40px 22px 72px;
+    }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ivory);
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--coral);
+      display: inline-block;
+    }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+    .lang-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--obsidian);
+      color: var(--ivory);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      min-height: 38px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn.active {
+      background: var(--ivory);
+      color: var(--ink);
+      border-color: transparent;
+      font-weight: 600;
+    }
+    h1 {
+      font-size: 28px;
+      font-weight: 600;
+      margin: 20px 0 8px;
+      letter-spacing: -0.01em;
+    }
+    .meta {
+      color: var(--muted);
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+    .summary-card {
+      background: var(--obsidian);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin: 22px 0 28px;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--mint);
+      margin-bottom: 8px;
+    }
+    .badge::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+    }
+    h2 {
+      font-size: 18px;
+      font-weight: 600;
+      margin: 28px 0 10px;
+      color: var(--ivory);
+    }
+    p, li {
+      color: #d2d2d7;
+      font-size: 15px;
+    }
+    ul {
+      padding-left: 20px;
+      margin: 10px 0;
+    }
+    li { margin-bottom: 8px; }
+    code {
+      background: var(--smoke);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-size: 13px;
+      color: var(--amber);
+    }
+    a {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    a:hover { text-decoration: underline; }
+    .lang-section { display: none; }
+    .lang-section.active { display: block; }
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand"><span class="dot"></span><a href="./index.html" style="color:var(--ivory);text-decoration:none">FRAMECOACH · 一格</a></div>
+      <div class="lang-bar" role="tablist" aria-label="Language Switcher">
+        <button class="lang-btn active" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="zh-CN" onclick="setLang('zh-CN')">简体中文</button>
+        <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+      </div>
+    </header>
+
+    <!-- 1. ENGLISH -->
+    <main id="sec-en" class="lang-section active" lang="en">
+      <h1>Privacy Policy &amp; Open-Source Disclosures</h1>
+      <div class="meta">Application: FrameCoach (<code>io.github.pggpgg.framecoach</code>) · Effective &amp; Last Updated: December 31, 2026</div>
+
+      <div class="summary-card">
+        <div class="badge">100% On-Device Zero-Server Privacy Guarantee</div>
+        <p style="margin:0">FrameCoach operates <strong>zero developer backend servers</strong>, requires <strong>no account sign-in</strong>, embeds <strong>zero advertising or tracking SDKs</strong>, and <strong>never collects, uploads, sells, or shares</strong> your photos, camera stream, facial landmarks, or personal data.</p>
+      </div>
+
+      <h2>1. Camera, Face/Pose Landmarks &amp; Real-Time Processing</h2>
+      <ul>
+        <li><strong>Camera Stream:</strong> Your live camera feed is processed exclusively in volatile device memory (RAM/GPU) to render the 4:3 optical viewfinder, live composition blueprints, 10 AgX film color looks, and capture photos to your local system photo library when you press the shutter.</li>
+        <li><strong>Facial, Pose &amp; Hand Landmarks:</strong> On-device vision models (Apple Vision / Google MediaPipe) detect transient geometric coordinates in real time solely to power portrait framing guidance, natural Beauty Engine 3.0 skin/lighting retouching, anti-blink detection, and palm/V-sign gesture shutter. FrameCoach does <strong>not</strong> perform facial identity recognition, does <strong>not</strong> create biometric templates, and discards all coordinate buffers immediately after each video frame.</li>
+      </ul>
+
+      <h2>2. Photo Library &amp; Local Storage</h2>
+      <ul>
+        <li>Photos you capture or re-grade in the Darkroom are saved directly to your device's system Photo Library (Android MediaStore / iOS PhotoKit).</li>
+        <li>When you open the in-app Darkroom or use "Outline + Color Match", FrameCoach reads only the photos you grant permission to access on-device. No photos or metadata leave your phone.</li>
+        <li>Camera preferences (selected film look, EV bias, aspect ratio, favorite sample IDs, and language choice) are stored locally in standard app preferences on your device.</li>
+      </ul>
+
+      <h2>3. Dual-Phone Wireless Live Monitor (Local P2P)</h2>
+      <ul>
+        <li>When you explicitly start "Dual-Phone Wireless Live Monitor", nearby discovery and live viewfinder preview frames travel directly between your two devices over local Wi-Fi / personal hotspot / Apple MultipeerConnectivity peer-to-peer links.</li>
+        <li>No frames pass through any external internet server, and the session terminates immediately when you tap Disconnect or close the app.</li>
+      </ul>
+
+      <h2>4. Optional User-Provided Cloud VLM Scene Analysis</h2>
+      <ul>
+        <li>By default, FrameCoach runs 100% offline using its built-in On-Device Vision AI (Mode A).</li>
+        <li>Only if you voluntarily enter your own third-party API Key (e.g., Google Gemini, OpenAI, or Qwen-VL) in <em>AI Scene Engine Settings</em> and enable Mode B will the app send a downsampled preview frame over encrypted HTTPS directly to the endpoint URL you configured to generate custom composition suggestions.</li>
+        <li>Your API Key is stored solely in isolated device storage (Android <code>noBackupFilesDir</code> / iOS Keychain), is excluded from cloud backups, is never sent to the developer, and can be permanently wiped at any time via the in-app <em>Clear Saved API Key</em> button.</li>
+      </ul>
+
+      <h2>5. Data Retention, Deletion &amp; Children's Privacy</h2>
+      <ul>
+        <li>Because we collect zero personal data on any server, there is no server-side profile to delete. You can delete saved photos in your system Photos app, clear your optional API key in-app, or uninstall FrameCoach to remove all local preferences.</li>
+        <li>FrameCoach does not knowingly collect personal information from anyone, including children under 13.</li>
+      </ul>
+
+      <h2>6. Open-Source Software &amp; Reference Photography Credits</h2>
+      <ul>
+        <li><strong>OpenCV 4.13.0</strong> — Apache License 2.0</li>
+        <li><strong>Google MediaPipe Tasks Vision 0.10.29, EfficientNet-Lite0 &amp; MagicTouch</strong> — Apache License 2.0</li>
+        <li><strong>Microsoft ONNX Runtime 1.29.0</strong> — MIT License</li>
+        <li><strong>Reference Photography:</strong> All 130 bundled real reference photographs are sourced from Wikimedia Commons (CC0 / CC BY / CC BY-SA) and royalty-free photography collections, with full creator attribution and license links displayed on every reference detail screen inside the app.</li>
+      </ul>
+
+      <h2>7. Contact</h2>
+      <p>If you have questions regarding privacy or licensing, please open an issue on our official repository: <a href="https://github.com/pgg-pgg/framecoach-releases/issues">https://github.com/pgg-pgg/framecoach-releases/issues</a>.</p>
+    </main>
+
+    <!-- 2. SIMPLIFIED CHINESE -->
+    <main id="sec-zh-CN" class="lang-section" lang="zh-CN">
+      <h1>隐私政策与开源授权声明</h1>
+      <div class="meta">应用名称：一格摄影教练 / FrameCoach（包名 <code>io.github.pggpgg.framecoach</code>） · 生效与更新日期：2026 年 12 月 31 日</div>
+
+      <div class="summary-card">
+        <div class="badge">100% 端侧离线 · 零后台服务器隐私承诺</div>
+        <p style="margin:0">「一格摄影教练」<strong>不设任何开发者后台服务器</strong>、<strong>无需注册登录账号</strong>、<strong>零广告与第三方统计追踪 SDK</strong>，绝不收集、上传、出售或共享你的任何照片、相机画面、人脸几何关键点或个人隐私数据。</p>
+      </div>
+
+      <h2>1. 相机取景、人脸/姿态关键点与端侧实时处理</h2>
+      <ul>
+        <li><strong>相机画面流：</strong>实时取景画面仅在手机本地内存与 GPU 中即时渲染 4:3 光学取景器、构图辅助线与 10 款 AgX 胶片色彩；仅在你按下快门时将成片直接写入本机系统相册。</li>
+        <li><strong>人脸、人体姿态与手势几何点：</strong>本机离线视觉模型（Apple Vision / Google MediaPipe）仅在单帧内存中计算瞬时几何坐标，用于实时人像构图引导、美颜 3.0 肤质光影修饰、合影防眨眼检测及举掌/比耶手势快门。本应用<strong>不进行任何人脸身份识别</strong>、<strong>不提取或保存生物特征模板</strong>，每帧渲染完毕后立即释放内存。</li>
+      </ul>
+
+      <h2>2. 系统相册读写与本地偏好存储</h2>
+      <ul>
+        <li>拍摄与「暗房洗印 / 扶正精裁」产出的照片直接保存在你的手机系统相册（Android MediaStore / iOS PhotoKit）。</li>
+        <li>当你打开内置「暗房相册」或使用「拆解跟拍 + 一键仿色」时，应用仅在本机读取你授权访问的照片，任何图像或 EXIF 信息均不会离开你的设备。</li>
+        <li>胶片影调、曝光补偿、画幅比例、样片收藏与界面语言偏好仅保存在本机应用本地配置中。</li>
+      </ul>
+
+      <h2>3. 双机无线同屏帮拍（局域网 / 点对点免流量直连）</h2>
+      <ul>
+        <li>当你主动开启「双机无线同屏帮拍」时，设备发现与实时取景预览流仅在附近两台手机之间通过同一 Wi-Fi / 个人热点 / Apple MultipeerConnectivity 建立点对点本地直连。</li>
+        <li>所有画面均不经过任何云端服务器中转，点击「断开」或退出应用即刻终止连接。</li>
+      </ul>
+
+      <h2>4. 可选的「云端多模态识景」（默认关闭，仅限用户自有密钥）</h2>
+      <ul>
+        <li>默认状态下，应用使用内置「方案 A：端侧原生语义引擎」100% 离线生成构图方案。</li>
+        <li>仅当你在「双脑识景配置」中主动填入你自己的第三方多模态大模型 API Key（如 Google Gemini、OpenAI 或通义千问 VL）并开启方案 B 时，应用才会通过 HTTPS 加密连接直接向你配置的接口地址发送低分辨率缩略帧以获取场景构图建议。</li>
+        <li>你的 API Key 仅隔离保存在设备系统安全区（Android <code>noBackupFilesDir</code> / iOS Keychain，不参与云备份），绝不会发送给开发者，且随时可在应用内一键彻底清除。</li>
+      </ul>
+
+      <h2>5. 数据留存、删除与未成年人保护</h2>
+      <ul>
+        <li>由于开发者不收集任何云端数据，不存在任何服务器端用户档案。你可随时在系统相册管理照片、在应用内清除自有 API Key，或通过卸载应用清除全部本地偏好设置。</li>
+        <li>本应用不会收集包括 13 周岁以下儿童在内的任何用户的个人信息。</li>
+      </ul>
+
+      <h2>6. 开源软件与内置参考样片授权声明</h2>
+      <ul>
+        <li><strong>OpenCV 4.13.0</strong> — Apache License 2.0</li>
+        <li><strong>Google MediaPipe Tasks Vision 0.10.29、EfficientNet-Lite0 &amp; MagicTouch</strong> — Apache License 2.0</li>
+        <li><strong>Microsoft ONNX Runtime 1.29.0</strong> — MIT License</li>
+        <li><strong>实拍构图样片：</strong>应用内置的 130 张实拍构图参考照片均来自 Wikimedia Commons（CC0 / CC BY / CC BY-SA）及免版税摄影图库，每张样片详情页均完整标注原作者署名与授权协议链接。</li>
+      </ul>
+
+      <h2>7. 联系方式</h2>
+      <p>如对隐私政策或开源授权有任何疑问，请通过官方开源仓库提交反馈：<a href="https://github.com/pgg-pgg/framecoach-releases/issues">https://github.com/pgg-pgg/framecoach-releases/issues</a>。</p>
+    </main>
+
+    <!-- 3. TRADITIONAL CHINESE -->
+    <main id="sec-zh-TW" class="lang-section" lang="zh-Hant">
+      <h1>隱私權政策與開源授權聲明</h1>
+      <div class="meta">應用程式：一格攝影教練 / FrameCoach（套件 ID <code>io.github.pggpgg.framecoach</code>） · 生效與更新日期：2026 年 12 月 31 日</div>
+
+      <div class="summary-card">
+        <div class="badge">100% 端側離線 · 零後台伺服器隱私承諾</div>
+        <p style="margin:0">「一格攝影教練」<strong>不設任何開發者後台伺服器</strong>、<strong>無需註冊登入帳號</strong>、<strong>零廣告與第三方追蹤 SDK</strong>，絕不收集、上傳、出售或分享你的任何照片、相機畫面、臉部幾何特徵點或個人資料。</p>
+      </div>
+
+      <h2>1. 相機取景、人臉/姿態關鍵點與本機即時處理</h2>
+      <ul>
+        <li><strong>相機畫面流：</strong>即時取景畫面僅在裝置本機記憶體與 GPU 中渲染 4:3 光學取景器、構圖輔助線與 10 款 AgX 膠片色彩；僅在你按下快門時將照片寫入系統相簿。</li>
+        <li><strong>人臉、姿態與手勢幾何點：</strong>本機離線視覺模型（Apple Vision / Google MediaPipe）僅在單幀記憶體中計算瞬時幾何座標，用於人像構圖引導、美顏 3.0 膚質光影修飾、防眨眼偵測與手勢快門。本應用<strong>不進行人臉身分識別</strong>、<strong>不建立或儲存生物特徵模板</strong>，每幀處理完畢即刻釋放。</li>
+      </ul>
+
+      <h2>2. 系統相簿存取與本機偏好設定</h2>
+      <ul>
+        <li>拍攝與「暗房沖印 / 扶正精裁」產出的照片直接儲存於你的裝置系統相簿（Android MediaStore / iOS PhotoKit）。</li>
+        <li>開啟內建「暗房相簿」或使用「拆解跟拍 + 仿色」時，應用僅在本機讀取你授權存取的照片，任何影像均不會離開你的手機。</li>
+      </ul>
+
+      <h2>3. 雙機無線同屏幫拍（區域網路 / 點對點直連）</h2>
+      <ul>
+        <li>開啟「雙機無線同屏幫拍」時，兩部手機僅透過區域網路 Wi-Fi / 個人熱點 / Apple MultipeerConnectivity 建立點對點本機連線，不經過任何雲端伺服器中轉。</li>
+      </ul>
+
+      <h2>4. 可選的「雲端多模態識景」（預設關閉）</h2>
+      <ul>
+        <li>預設採用內建端側視覺引擎 100% 離線運行。僅當你主動在設定中填入自有的第三方 API Key（如 Gemini、OpenAI 或 Qwen-VL）並啟用方案 B 時，才會透過 HTTPS 直接向你指定的端點傳送低解析度縮圖。金鑰隔離儲存於本機安全區，隨時可一鍵清除。</li>
+      </ul>
+
+      <h2>5. 開源軟體與樣片授權</h2>
+      <ul>
+        <li>OpenCV 4.13.0（Apache-2.0）、Google MediaPipe Tasks Vision 0.10.29 / EfficientNet-Lite0 / MagicTouch（Apache-2.0）、Microsoft ONNX Runtime 1.29.0（MIT）。</li>
+        <li>內建 130 張實拍構圖參考圖均來自 Wikimedia Commons（CC0 / CC BY / CC BY-SA）與免版稅攝影圖庫，每張詳情頁均附完整作者署名與授權連結。</li>
+      </ul>
+
+      <h2>6. 聯絡我們</h2>
+      <p>如有任何隱私或授權問題，請造訪官方專案頁面：<a href="https://github.com/pgg-pgg/framecoach-releases/issues">https://github.com/pgg-pgg/framecoach-releases/issues</a>。</p>
+    </main>
+
+    <!-- 4. JAPANESE -->
+    <main id="sec-ja" class="lang-section" lang="ja">
+      <h1>プライバシーポリシーおよびオープンソース表記</h1>
+      <div class="meta">アプリ名：FrameCoach（パッケージID <code>io.github.pggpgg.framecoach</code>） · 発効・最終更新日：2026年12月31日</div>
+
+      <div class="summary-card">
+        <div class="badge">100% 端末内オフライン処理・ゼロサーバー設計</div>
+        <p style="margin:0">FrameCoachは<strong>開発者サーバーを一切持たず</strong>、<strong>アカウント登録不要</strong>、<strong>広告・追跡SDKゼロ</strong>で動作します。お客様の写真、カメラ映像、顔ランドマーク、個人データを収集・送信・販売・共有することは一切ありません。</p>
+      </div>
+
+      <h2>1. カメラ映像および顔・姿勢ランドマークの端末内処理</h2>
+      <ul>
+        <li>カメラのプレビュー映像は端末のメモリおよびGPU内でのみリアルタイム処理され、4:3光学ファインダー、構図ガイド、10種のAgXフィルム現像に使用されます。</li>
+        <li>顔・全身ポーズ・手のひら／ピースサインの座標検出（Apple Vision / Google MediaPipe）は、構図アシスト、美肌エンジン3.0、まばたき防止、ジェスチャーシャッターのためにフレーム単位で一時計算されるのみであり、生体認証テンプレートの生成・保存や外部送信は一切行いません。</li>
+      </ul>
+
+      <h2>2. 写真ライブラリとローカル保存</h2>
+      <ul>
+        <li>撮影および暗室現像した写真は端末のシステム写真ライブラリに直接保存されます。「輪郭＋色再現」で読み込む写真もすべて端末内でオフライン処理されます。</li>
+      </ul>
+
+      <h2>3. 2台ワイヤレスライブモニター（ローカルP2P通信）</h2>
+      <ul>
+        <li>2台のスマートフォン間のライブプレビュー共有は、ローカルWi-Fi／テザリング／MultipeerConnectivityによる端末間P2P直接通信のみで動作し、外部クラウドサーバーを一切経由しません。</li>
+      </ul>
+
+      <h2>4. 任意のクラウドVLMシーン解析（初期状態オフ）</h2>
+      <ul>
+        <li>標準では100%オフラインの端末内AI（モードA）で動作します。お客様ご自身のAPIキー（Gemini / OpenAI / Qwen-VL等）を設定画面に入力し有効化した場合のみ、指定されたHTTPSエンドポイントへ縮小フレームを直接送信します。APIキーは端末のセキュア領域に隔離保存され、いつでも消去可能です。</li>
+      </ul>
+
+      <h2>5. オープンソースおよび作例ライセンス</h2>
+      <ul>
+        <li>OpenCV 4.13.0 (Apache-2.0)、Google MediaPipe Tasks Vision 0.10.29 / EfficientNet-Lite0 / MagicTouch (Apache-2.0)、Microsoft ONNX Runtime 1.29.0 (MIT)。</li>
+        <li>収録されている実写作例130点は Wikimedia Commons (CC0 / CC BY / CC BY-SA) 等から提供されており、アプリ内の各詳細画面に作者クレジットとライセンスリンクを明記しています。</li>
+      </ul>
+
+      <h2>6. お問い合わせ</h2>
+      <p>ご質問は公式リポジトリまでお寄せください：<a href="https://github.com/pgg-pgg/framecoach-releases/issues">https://github.com/pgg-pgg/framecoach-releases/issues</a></p>
+    </main>
+
+    <!-- 5. KOREAN -->
+    <main id="sec-ko" class="lang-section" lang="ko">
+      <h1>개인정보처리방침 및 오픈소스 라이선스</h1>
+      <div class="meta">애플리케이션: FrameCoach (<code>io.github.pggpgg.framecoach</code>) · 시행 및 최종 업데이트: 2026년 12월 31일</div>
+
+      <div class="summary-card">
+        <div class="badge">100% 온디바이스 오프라인 처리 · 무서버 아키텍처</div>
+        <p style="margin:0">FrameCoach는 <strong>개발자 백엔드 서버를 운영하지 않으며</strong>, <strong>회원가입이 필요 없고</strong>, <strong>광고 및 추적 SDK를 전혀 포함하지 않습니다</strong>. 사용자의 사진, 카메라 영상, 얼굴 랜드마크 또는 개인정보를 수집·업로드·판매·공유하지 않습니다.</p>
+      </div>
+
+      <h2>1. 카메라 프리뷰 및 얼굴·포즈 랜드마크 처리</h2>
+      <ul>
+        <li>실시간 카메라 프리뷰는 기기 메모리(RAM/GPU) 내에서만 처리되어 4:3 광학 뷰파인더, 구도 가이드 및 10종 AgX 필름 색감을 렌더링합니다.</li>
+        <li>얼굴·포즈·손 제스처 좌표(Apple Vision / Google MediaPipe)는 인물 구도 코칭, 뷰티 엔진 3.0, 눈감음 방지, 브이/손바닥 제스처 셔터를 위해 프레임 단위로 일시 계산된 후 즉시 폐기되며, 생체 인식 식별이나 서버 전송을 절대 수행하지 않습니다.</li>
+      </ul>
+
+      <h2>2. 사진 보관함 및 로컬 저장소</h2>
+      <ul>
+        <li>촬영하거나 다크룸에서 현상·크롭한 사진은 기기의 시스템 사진첩에 직접 저장되며, '윤곽선+색감 복제' 기능 역시 사용자가 허용한 사진에 한해 100% 기기 내에서 오프라인으로 작동합니다.</li>
+      </ul>
+
+      <h2>3. 듀얼폰 무선 라이브 모니터 (로컬 P2P 직결)</h2>
+      <ul>
+        <li>두 휴대폰 간의 무선 프리뷰 미러링은 로컬 Wi-Fi / 핫스팟 / MultipeerConnectivity 기반 기기 간 직접 연결로만 전송되며 외부 클라우드 서버를 거치지 않습니다.</li>
+      </ul>
+
+      <h2>4. 선택형 클라우드 VLM 장면 분석 (기본 비활성화)</h2>
+      <ul>
+        <li>기본적으로 내장 온디바이스 비전 AI(모드 A)로 완전 오프라인 작동합니다. 사용자가 직접 본인의 API 키(Gemini, OpenAI, Qwen-VL 등)를 입력하고 활성화한 경우에만 지정한 HTTPS 엔드포인트로 저해상도 프레임을 전송합니다. API 키는 기기 보안 영역에만 저장되며 언제든 삭제할 수 있습니다.</li>
+      </ul>
+
+      <h2>5. 오픈소스 및 샘플 사진 라이선스</h2>
+      <ul>
+        <li>OpenCV 4.13.0 (Apache-2.0), Google MediaPipe Tasks Vision 0.10.29 / EfficientNet-Lite0 / MagicTouch (Apache-2.0), Microsoft ONNX Runtime 1.29.0 (MIT).</li>
+        <li>내장된 130장의 실사 레퍼런스 사진은 Wikimedia Commons (CC0 / CC BY / CC BY-SA) 등에서 제공되며 앱 내 각 상세 화면에 저작자 및 라이선스가 명시되어 있습니다.</li>
+      </ul>
+
+      <h2>6. 문의처</h2>
+      <p>개인정보 보호 및 라이선스 관련 문의: <a href="https://github.com/pgg-pgg/framecoach-releases/issues">https://github.com/pgg-pgg/framecoach-releases/issues</a></p>
+    </main>
+
+    <footer>
+      © 2026 FrameCoach (<code>io.github.pggpgg.framecoach</code>) · Built with 100% On-Device Optical &amp; Color Science.
+    </footer>
+  </div>
+
+  <script>
+    function setLang(code) {
+      var supported = ['en', 'zh-CN', 'zh-TW', 'ja', 'ko'];
+      if (supported.indexOf(code) === -1) code = 'en';
+      supported.forEach(function (k) {
+        var sec = document.getElementById('sec-' + k);
+        if (sec) sec.classList.toggle('active', k === code);
+      });
+      var btns = document.querySelectorAll('.lang-btn');
+      btns.forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === code);
+      });
+      document.documentElement.lang = code;
+    }
+    (function initLang() {
+      var params = new URLSearchParams(window.location.search);
+      var q = params.get('lang') || navigator.language || 'en';
+      var lower = q.toLowerCase();
+      if (lower.indexOf('zh-tw') === 0 || lower.indexOf('zh-hk') === 0 || lower.indexOf('zh-hant') === 0) {
+        setLang('zh-TW');
+      } else if (lower.indexOf('zh') === 0) {
+        setLang('zh-CN');
+      } else if (lower.indexOf('ja') === 0) {
+        setLang('ja');
+      } else if (lower.indexOf('ko') === 0) {
+        setLang('ko');
+      } else {
+        setLang('en');
+      }
+    })();
+  </script>
+</body>
+</html>

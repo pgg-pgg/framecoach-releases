@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FrameCoach · 一格摄影教练 — Official Download (v1.8.0)</title>
+  <meta name="description" content="Real-time AI composition coach, 10 AgX 35mm film stocks, pore-preserving Beauty 3.0 & Dual-Phone P2P monitor. 100% On-Device, Free & Zero Ads." />
+  <link rel="icon" type="image/png" href="./assets/icon-512x512.png" />
+  <style>
+    :root {
+      --ink: #000000;
+      --obsidian: #111113;
+      --smoke: #18181b;
+      --glass: #222227;
+      --ivory: #f5f5f7;
+      --muted: #9898a0;
+      --border: rgba(245, 245, 247, 0.11);
+      --amber: #f5c842;
+      --mint: #32d74b;
+      --coral: #eb423b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--ink);
+      color: var(--ivory);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC",
+                   "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", system-ui, sans-serif;
+      line-height: 1.62;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--amber); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1080px; margin: 0 auto; padding: 28px 20px 80px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 14px; padding-bottom: 20px; border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: flex; align-items: center; gap: 10px;
+      font-size: 13px; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--coral); display: inline-block; }
+    .lang-bar { display: flex; flex-wrap: wrap; gap: 6px; }
+    .lang-btn {
+      appearance: none; border: 1px solid var(--border); background: var(--obsidian);
+      color: var(--ivory); padding: 7px 13px; border-radius: 999px; font-size: 12.5px;
+      font-weight: 500; cursor: pointer; min-height: 36px;
+    }
+    .lang-btn.active { background: var(--ivory); color: var(--ink); border-color: transparent; font-weight: 600; }
+    .hero {
+      display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 28px;
+      align-items: center; padding: 44px 0 36px;
+    }
+    @media (max-width: 840px) {
+      .hero { grid-template-columns: 1fr; padding: 28px 0 24px; }
+    }
+    .app-head { display: flex; align-items: center; gap: 18px; margin-bottom: 18px; }
+    .app-icon {
+      width: 76px; height: 76px; border-radius: 18px; border: 1px solid var(--border);
+      box-shadow: 0 12px 32px rgba(0,0,0,0.65);
+    }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--obsidian); border: 1px solid var(--border);
+      border-radius: 999px; padding: 5px 12px; font-size: 12px; color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+    .pill.live { color: var(--mint); border-color: rgba(50, 215, 75, 0.28); }
+    .pill.gold { color: var(--amber); border-color: rgba(245, 200, 66, 0.28); }
+    h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.2; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.02em; }
+    .lead { font-size: 16px; color: #c9c9d1; margin: 0 0 26px; max-width: 580px; }
+    .cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      background: var(--ivory); color: var(--ink); font-weight: 600; font-size: 15px;
+      padding: 13px 24px; border-radius: 999px; min-height: 48px; text-decoration: none !important;
+      transition: transform 0.14s ease, opacity 0.14s ease;
+    }
+    .btn-primary:hover { opacity: 0.92; transform: translateY(-1px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--obsidian); color: var(--ivory); border: 1px solid rgba(245, 200, 66, 0.36);
+      font-weight: 600; font-size: 14px; padding: 12px 20px; border-radius: 999px;
+      min-height: 48px; text-decoration: none !important;
+    }
+    .btn-secondary:hover { background: var(--smoke); }
+    .meta-note { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .qr-card {
+      background: var(--obsidian); border: 1px solid var(--border); border-radius: 22px;
+      padding: 24px; display: flex; flex-direction: column; align-items: center; text-align: center;
+    }
+    .qr-box {
+      width: 184px; height: 184px; padding: 10px; background: #F5F5F7;
+      border-radius: 14px; margin-bottom: 14px;
+    }
+    .qr-box svg { width: 100%; height: 100%; display: block; }
+    .qr-title { font-size: 14px; font-weight: 600; color: var(--ivory); margin-bottom: 4px; }
+    .qr-sub { font-size: 12.5px; color: var(--muted); }
+    .section-title {
+      font-size: 22px; font-weight: 600; margin: 44px 0 18px;
+      padding-top: 28px; border-top: 1px solid var(--border);
+    }
+    .gif-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap: 16px;
+    }
+    .gif-card {
+      background: var(--obsidian); border: 1px solid var(--border);
+      border-radius: 18px; overflow: hidden; display: flex; flex-direction: column;
+    }
+    .gif-card img { width: 100%; height: auto; display: block; background: #070709; }
+    .gif-cap { padding: 12px 14px; font-size: 13px; font-weight: 500; color: var(--ivory); }
+    .gif-sub { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; font-weight: 400; }
+    .steps-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px;
+    }
+    .info-card {
+      background: var(--obsidian); border: 1px solid var(--border);
+      border-radius: 16px; padding: 18px 20px;
+    }
+    .info-card h3 { margin: 0 0 8px; font-size: 15px; color: var(--amber); font-weight: 600; }
+    .info-card p { margin: 0; font-size: 13.5px; color: #c9c9d1; }
+    .hash-box {
+      margin-top: 18px; background: var(--obsidian); border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px 18px; font-size: 12.5px; color: var(--muted);
+      overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .hash-box strong { color: var(--ivory); }
+    footer {
+      margin-top: 52px; padding-top: 22px; border-top: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--muted);
+    }
+    .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="topbar">
+      <div class="brand"><span class="dot"></span><span>FRAMECOACH · 一格</span></div>
+      <div class="lang-bar" role="tablist">
+        <button class="lang-btn" data-lang="zh-CN" onclick="setLang('zh-CN')">简体中文</button>
+        <button class="lang-btn" data-lang="zh-TW" onclick="setLang('zh-TW')">繁體中文</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en')">English</button>
+        <button class="lang-btn" data-lang="ja" onclick="setLang('ja')">日本語</button>
+        <button class="lang-btn" data-lang="ko" onclick="setLang('ko')">한국어</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div>
+        <div class="app-head">
+          <img class="app-icon" src="./assets/icon-512x512.png" alt="FrameCoach Icon" />
+          <div>
+            <div class="pill-row" style="margin-bottom:6px">
+              <span class="pill live">● v1.8.0 (Build 51)</span>
+              <span class="pill gold" data-i18n="badge_privacy">100% 端侧离线 · 零广告</span>
+            </div>
+            <div class="meta-note">Android 10+ (arm64-v8a) · Package <code>io.github.pggpgg.framecoach</code></div>
+          </div>
+        </div>
+
+        <h1 data-i18n="hero_title">纯粹取景，拍出克制的 35mm 光影感。</h1>
+        <p class="lead" data-i18n="hero_lead">
+          把手机变成旁轴光学取景器与随身 AI 摄影导演：0.618 黄金螺旋实时导拍、10 款徕卡 AgX 胶片显影、导入任意美照拆轮廓+一键仿色、保留毛孔的美颜 3.0 与零流量双机无线同屏。
+        </p>
+
+        <div class="cta-group">
+          <a class="btn-primary" href="https://github.com/pgg-pgg/framecoach-releases/releases/latest/download/FrameCoach-latest-arm64-release.apk">
+            <span>⬇</span>
+            <span data-i18n="btn_apk">直接下载 Android 正式版 APK (175.2 MB)</span>
+          </a>
+          <a class="btn-secondary" href="obtainium://add/https://github.com/pgg-pgg/framecoach-releases">
+            <span>↻</span>
+            <span data-i18n="btn_obtainium">接入 Obtainium 自动更新</span>
+          </a>
+        </div>
+        <div class="meta-note">
+          <span data-i18n="obtainium_hint">未安装 Obtainium？可先免费装 </span>
+          <a href="https://github.com/ImranR98/Obtainium/releases/latest" target="_blank" rel="noopener">Obtainium App</a>
+          <span data-i18n="obtainium_hint2">，即可像应用商店一样自动接收后续版本推送 · </span>
+          <a href="https://github.com/pgg-pgg/framecoach-releases/releases/tag/v1.8.0" target="_blank" rel="noopener">GitHub Release v1.8.0 →</a>
+        </div>
+      </div>
+
+      <div class="qr-card">
+        <div class="qr-box"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 47 47" shape-rendering="crispEdges" role="img" aria-label="QR Code for direct APK download"><rect width="47" height="47" fill="#F5F5F7"/><g fill="#000000"><rect x="1" y="1" width="7" height="1"/><rect x="10" y="1" width="3" height="1"/><rect x="14" y="1" width="1" height="1"/><rect x="16" y="1" width="1" height="1"/><rect x="20" y="1" width="1" height="1"/><rect x="22" y="1" width="1" height="1"/><rect x="26" y="1" width="1" height="1"/><rect x="29" y="1" width="1" height="1"/><rect x="31" y="1" width="1" height="1"/><rect x="33" y="1" width="2" height="1"/><rect x="37" y="1" width="1" height="1"/><rect x="39" y="1" width="7" height="1"/><rect x="1" y="2" width="1" height="1"/><rect x="7" y="2" width="1" height="1"/><rect x="10" y="2" width="1" height="1"/><rect x="15" y="2" width="4" height="1"/><rect x="23" y="2" width="3" height="1"/><rect x="27" y="2" width="2" height="1"/><rect x="36" y="2" width="1" height="1"/><rect x="39" y="2" width="1" height="1"/><rect x="45" y="2" width="1" height="1"/><rect x="1" y="3" width="1" height="1"/><rect x="3" y="3" width="3" height="1"/><rect x="7" y="3" width="1" height="1"/><rect x="9" y="3" width="1" height="1"/><rect x="11" y="3" width="1" height="1"/><rect x="13" y="3" width="1" height="1"/><rect x="18" y="3" width="3" height="1"/><rect x="22" y="3" width="1" height="1"/><rect x="25" y="3" width="7" height="1"/><rect x="33" y="3" width="2" height="1"/><rect x="36" y="3" width="1" height="1"/><rect x="39" y="3" width="1" height="1"/><rect x="41" y="3" width="3" height="1"/><rect x="45" y="3" width="1" height="1"/><rect x="1" y="4" width="1" height="1"/><rect x="3" y="4" width="3" height="1"/><rect x="7" y="4" width="1" height="1"/><rect x="9" y="4" width="1" height="1"/><rect x="14" y="4" width="2" height="1"/><rect x="18" y="4" width="6" height="1"/><rect x="25" y="4" width="1" height="1"/><rect x="27" y="4" width="1" height="1"/><rect x="30" y="4" width="3" height="1"/><rect x="36" y="4" width="2" height="1"/><rect x="39" y="4" width="1" height="1"/><rect x="41" y="4" width="3" height="1"/><rect x="45" y="4" width="1" height="1"/><rect x="1" y="5" width="1" height="1"/><rect x="3" y="5" width="3" height="1"/><rect x="7" y="5" width="1" height="1"/><rect x="9" y="5" width="4" height="1"/><rect x="14" y="5" width="1" height="1"/><rect x="17" y="5" width="1" height="1"/><rect x="20" y="5" width="9" height="1"/><rect x="30" y="5" width="2" height="1"/><rect x="35" y="5" width="3" height="1"/><rect x="39" y="5" width="1" height="1"/><rect x="41" y="5" width="3" height="1"/><rect x="45" y="5" width="1" height="1"/><rect x="1" y="6" width="1" height="1"/><rect x="7" y="6" width="1" height="1"/><rect x="9" y="6" width="1" height="1"/><rect x="14" y="6" width="1" height="1"/><rect x="17" y="6" width="1" height="1"/><rect x="19" y="6" width="1" height="1"/><rect x="21" y="6" width="1" height="1"/><rect x="25" y="6" width="1" height="1"/><rect x="29" y="6" width="2" height="1"/><rect x="39" y="6" width="1" height="1"/><rect x="45" y="6" width="1" height="1"/><rect x="1" y="7" width="7" height="1"/><rect x="9" y="7" width="1" height="1"/><rect x="11" y="7" width="1" height="1"/><rect x="13" y="7" width="1" height="1"/><rect x="15" y="7" width="1" height="1"/><rect x="17" y="7" width="1" height="1"/><rect x="19" y="7" width="1" height="1"/><rect x="21" y="7" width="1" height="1"/><rect x="23" y="7" width="1" height="1"/><rect x="25" y="7" width="1" height="1"/><rect x="27" y="7" width="1" height="1"/><rect x="29" y="7" width="1" height="1"/><rect x="31" y="7" width="1" height="1"/><rect x="33" y="7" width="1" height="1"/><rect x="35" y="7" width="1" height="1"/><rect x="37" y="7" width="1" height="1"/><rect x="39" y="7" width="7" height="1"/><rect x="9" y="8" width="1" height="1"/><rect x="13" y="8" width="1" height="1"/><rect x="15" y="8" width="1" height="1"/><rect x="17" y="8" width="3" height="1"/><rect x="21" y="8" width="1" height="1"/><rect x="25" y="8" width="1" height="1"/><rect x="29" y="8" width="2" height="1"/><rect x="33" y="8" width="1" height="1"/><rect x="37" y="8" width="1" height="1"/><rect x="1" y="9" width="1" height="1"/><rect x="3" y="9" width="5" height="1"/><rect x="12" y="9" width="1" height="1"/><rect x="14" y="9" width="4" height="1"/><rect x="19" y="9" width="7" height="1"/><rect x="30" y="9" width="3" height="1"/><rect x="35" y="9" width="1" height="1"/><rect x="39" y="9" width="5" height="1"/><rect x="2" y="10" width="1" height="1"/><rect x="4" y="10" width="1" height="1"/><rect x="6" y="10" width="1" height="1"/><rect x="8" y="10" width="1" height="1"/><rect x="14" y="10" width="1" height="1"/><rect x="17" y="10" width="4" height="1"/><rect x="25" y="10" width="2" height="1"/><rect x="29" y="10" width="4" height="1"/><rect x="36" y="10" width="2" height="1"/><rect x="41" y="10" width="5" height="1"/><rect x="2" y="11" width="2" height="1"/><rect x="5" y="11" width="1" height="1"/><rect x="7" y="11" width="4" height="1"/><rect x="12" y="11" width="3" height="1"/><rect x="16" y="11" width="2" height="1"/><rect x="19" y="11" width="1" height="1"/><rect x="22" y="11" width="1" height="1"/><rect x="24" y="11" width="1" height="1"/><rect x="27" y="11" width="1" height="1"/><rect x="29" y="11" width="1" height="1"/><rect x="34" y="11" width="7" height="1"/><rect x="42" y="11" width="3" height="1"/><rect x="1" y="12" width="5" height="1"/><rect x="9" y="12" width="1" height="1"/><rect x="11" y="12" width="3" height="1"/><rect x="15" y="12" width="1" height="1"/><rect x="20" y="12" width="2" height="1"/><rect x="26" y="12" width="1" height="1"/><rect x="33" y="12" width="1" height="1"/><rect x="37" y="12" width="1" height="1"/><rect x="40" y="12" width="4" height="1"/><rect x="1" y="13" width="5" height="1"/><rect x="7" y="13" width="1" height="1"/><rect x="12" y="13" width="1" height="1"/><rect x="14" y="13" width="6" height="1"/><rect x="21" y="13" width="4" height="1"/><rect x="26" y="13" width="1" height="1"/><rect x="28" y="13" width="1" height="1"/><rect x="30" y="13" width="1" height="1"/><rect x="32" y="13" width="1" height="1"/><rect x="38" y="13" width="2" height="1"/><rect x="45" y="13" width="1" height="1"/><rect x="10" y="14" width="3" height="1"/><rect x="14" y="14" width="3" height="1"/><rect x="20" y="14" width="3" height="1"/><rect x="24" y="14" width="1" height="1"/><rect x="26" y="14" width="1" height="1"/><rect x="31" y="14" width="3" height="1"/><rect x="36" y="14" width="3" height="1"/><rect x="40" y="14" width="3" height="1"/><rect x="44" y="14" width="2" height="1"/><rect x="1" y="15" width="2" height="1"/><rect x="7" y="15" width="2" height="1"/><rect x="10" y="15" width="2" height="1"/><rect x="14" y="15" width="1" height="1"/><rect x="16" y="15" width="1" height="1"/><rect x="18" y="15" width="2" height="1"/><rect x="21" y="15" width="1" height="1"/><rect x="24" y="15" width="2" height="1"/><rect x="27" y="15" width="2" height="1"/><rect x="31" y="15" width="1" height="1"/><rect x="34" y="15" width="2" height="1"/><rect x="39" y="15" width="2" height="1"/><rect x="42" y="15" width="1" height="1"/><rect x="2" y="16" width="1" height="1"/><rect x="4" y="16" width="1" height="1"/><rect x="6" y="16" width="1" height="1"/><rect x="9" y="16" width="1" height="1"/><rect x="11" y="16" width="9" height="1"/><rect x="22" y="16" width="1" height="1"/><rect x="24" y="16" width="2" height="1"/><rect x="27" y="16" width="4" height="1"/><rect x="33" y="16" width="1" height="1"/><rect x="37" y="16" width="8" height="1"/><rect x="2" y="17" width="7" height="1"/><rect x="10" y="17" width="2" height="1"/><rect x="16" y="17" width="4" height="1"/><rect x="25" y="17" width="1" height="1"/><rect x="32" y="17" width="1" height="1"/><rect x="34" y="17" width="1" height="1"/><rect x="39" y="17" width="1" height="1"/><rect x="44" y="17" width="2" height="1"/><rect x="4" y="18" width="1" height="1"/><rect x="6" y="18" width="1" height="1"/><rect x="8" y="18" width="2" height="1"/><rect x="11" y="18" width="1" height="1"/><rect x="13" y="18" width="1" height="1"/><rect x="15" y="18" width="1" height="1"/><rect x="18" y="18" width="1" height="1"/><rect x="20" y="18" width="1" height="1"/><rect x="24" y="18" width="1" height="1"/><rect x="30" y="18" width="3" height="1"/><rect x="34" y="18" width="1" height="1"/><rect x="36" y="18" width="3" height="1"/><rect x="41" y="18" width="3" height="1"/><rect x="45" y="18" width="1" height="1"/><rect x="2" y="19" width="1" height="1"/><rect x="5" y="19" width="1" height="1"/><rect x="7" y="19" width="2" height="1"/><rect x="10" y="19" width="1" height="1"/><rect x="14" y="19" width="4" height="1"/><rect x="19" y="19" width="3" height="1"/><rect x="23" y="19" width="3" height="1"/><rect x="27" y="19" width="2" height="1"/><rect x="32" y="19" width="1" height="1"/><rect x="34" y="19" width="3" height="1"/><rect x="39" y="19" width="1" height="1"/><rect x="1" y="20" width="2" height="1"/><rect x="4" y="20" width="1" height="1"/><rect x="6" y="20" width="1" height="1"/><rect x="9" y="20" width="1" height="1"/><rect x="14" y="20" width="1" height="1"/><rect x="17" y="20" width="4" height="1"/><rect x="24" y="20" width="2" height="1"/><rect x="28" y="20" width="2" height="1"/><rect x="31" y="20" width="4" height="1"/><rect x="36" y="20" width="1" height="1"/><rect x="38" y="20" width="1" height="1"/><rect x="40" y="20" width="2" height="1"/><rect x="43" y="20" width="1" height="1"/><rect x="4" y="21" width="7" height="1"/><rect x="12" y="21" width="1" height="1"/><rect x="14" y="21" width="1" height="1"/><rect x="17" y="21" width="10" height="1"/><rect x="30" y="21" width="1" height="1"/><rect x="32" y="21" width="1" height="1"/><rect x="35" y="21" width="1" height="1"/><rect x="37" y="21" width="6" height="1"/><rect x="44" y="21" width="1" height="1"/><rect x="1" y="22" width="1" height="1"/><rect x="4" y="22" width="2" height="1"/><rect x="9" y="22" width="3" height="1"/><rect x="14" y="22" width="2" height="1"/><rect x="18" y="22" width="1" height="1"/><rect x="21" y="22" width="1" height="1"/><rect x="25" y="22" width="1" height="1"/><rect x="31" y="22" width="2" height="1"/><rect x="36" y="22" width="2" height="1"/><rect x="41" y="22" width="3" height="1"/><rect x="45" y="22" width="1" height="1"/><rect x="1" y="23" width="1" height="1"/><rect x="4" y="23" width="2" height="1"/><rect x="7" y="23" width="1" height="1"/><rect x="9" y="23" width="1" height="1"/><rect x="11" y="23" width="1" height="1"/><rect x="14" y="23" width="1" height="1"/><rect x="17" y="23" width="2" height="1"/><rect x="21" y="23" width="1" height="1"/><rect x="23" y="23" width="1" height="1"/><rect x="25" y="23" width="2" height="1"/><rect x="34" y="23" width="4" height="1"/><rect x="39" y="23" width="1" height="1"/><rect x="41" y="23" width="1" height="1"/><rect x="43" y="23" width="2" height="1"/><rect x="2" y="24" width="4" height="1"/><rect x="9" y="24" width="1" height="1"/><rect x="11" y="24" width="1" height="1"/><rect x="14" y="24" width="1" height="1"/><rect x="16" y="24" width="2" height="1"/><rect x="21" y="24" width="1" height="1"/><rect x="25" y="24" width="2" height="1"/><rect x="28" y="24" width="4" height="1"/><rect x="33" y="24" width="3" height="1"/><rect x="37" y="24" width="1" height="1"/><rect x="41" y="24" width="4" height="1"/><rect x="1" y="25" width="3" height="1"/><rect x="5" y="25" width="5" height="1"/><rect x="18" y="25" width="1" height="1"/><rect x="21" y="25" width="8" height="1"/><rect x="30" y="25" width="3" height="1"/><rect x="36" y="25" width="7" height="1"/><rect x="44" y="25" width="2" height="1"/><rect x="1" y="26" width="6" height="1"/><rect x="8" y="26" width="2" height="1"/><rect x="11" y="26" width="1" height="1"/><rect x="13" y="26" width="1" height="1"/><rect x="15" y="26" width="1" height="1"/><rect x="17" y="26" width="1" height="1"/><rect x="19" y="26" width="8" height="1"/><rect x="30" y="26" width="2" height="1"/><rect x="33" y="26" width="1" height="1"/><rect x="38" y="26" width="1" height="1"/><rect x="43" y="26" width="1" height="1"/><rect x="45" y="26" width="1" height="1"/><rect x="2" y="27" width="2" height="1"/><rect x="5" y="27" width="3" height="1"/><rect x="9" y="27" width="1" height="1"/><rect x="14" y="27" width="1" height="1"/><rect x="16" y="27" width="2" height="1"/><rect x="19" y="27" width="1" height="1"/><rect x="21" y="27" width="1" height="1"/><rect x="23" y="27" width="2" height="1"/><rect x="27" y="27" width="1" height="1"/><rect x="29" y="27" width="1" height="1"/><rect x="31" y="27" width="1" height="1"/><rect x="35" y="27" width="1" height="1"/><rect x="37" y="27" width="2" height="1"/><rect x="42" y="27" width="1" height="1"/><rect x="44" y="27" width="1" height="1"/><rect x="1" y="28" width="2" height="1"/><rect x="9" y="28" width="2" height="1"/><rect x="13" y="28" width="2" height="1"/><rect x="16" y="28" width="3" height="1"/><rect x="20" y="28" width="2" height="1"/><rect x="23" y="28" width="3" height="1"/><rect x="28" y="28" width="1" height="1"/><rect x="30" y="28" width="1" height="1"/><rect x="32" y="28" width="2" height="1"/><rect x="35" y="28" width="2" height="1"/><rect x="39" y="28" width="2" height="1"/><rect x="42" y="28" width="4" height="1"/><rect x="2" y="29" width="4" height="1"/><rect x="7" y="29" width="1" height="1"/><rect x="9" y="29" width="1" height="1"/><rect x="11" y="29" width="1" height="1"/><rect x="15" y="29" width="4" height="1"/><rect x="20" y="29" width="2" height="1"/><rect x="24" y="29" width="3" height="1"/><rect x="29" y="29" width="1" height="1"/><rect x="32" y="29" width="1" height="1"/><rect x="34" y="29" width="1" height="1"/><rect x="39" y="29" width="1" height="1"/><rect x="41" y="29" width="1" height="1"/><rect x="45" y="29" width="1" height="1"/><rect x="2" y="30" width="1" height="1"/><rect x="5" y="30" width="1" height="1"/><rect x="8" y="30" width="1" height="1"/><rect x="11" y="30" width="1" height="1"/><rect x="13" y="30" width="2" height="1"/><rect x="16" y="30" width="1" height="1"/><rect x="18" y="30" width="2" height="1"/><rect x="22" y="30" width="3" height="1"/><rect x="26" y="30" width="1" height="1"/><rect x="28" y="30" width="3" height="1"/><rect x="32" y="30" width="1" height="1"/><rect x="36" y="30" width="1" height="1"/><rect x="39" y="30" width="1" height="1"/><rect x="42" y="30" width="2" height="1"/><rect x="45" y="30" width="1" height="1"/><rect x="4" y="31" width="2" height="1"/><rect x="7" y="31" width="2" height="1"/><rect x="11" y="31" width="5" height="1"/><rect x="17" y="31" width="3" height="1"/><rect x="21" y="31" width="1" height="1"/><rect x="24" y="31" width="4" height="1"/><rect x="29" y="31" width="1" height="1"/><rect x="31" y="31" width="1" height="1"/><rect x="34" y="31" width="3" height="1"/><rect x="40" y="31" width="1" height="1"/><rect x="43" y="31" width="2" height="1"/><rect x="1" y="32" width="1" height="1"/><rect x="3" y="32" width="2" height="1"/><rect x="6" y="32" width="1" height="1"/><rect x="9" y="32" width="1" height="1"/><rect x="12" y="32" width="2" height="1"/><rect x="18" y="32" width="1" height="1"/><rect x="25" y="32" width="5" height="1"/><rect x="31" y="32" width="3" height="1"/><rect x="35" y="32" width="2" height="1"/><rect x="39" y="32" width="2" height="1"/><rect x="42" y="32" width="2" height="1"/><rect x="45" y="32" width="1" height="1"/><rect x="2" y="33" width="1" height="1"/><rect x="7" y="33" width="2" height="1"/><rect x="10" y="33" width="1" height="1"/><rect x="12" y="33" width="2" height="1"/><rect x="15" y="33" width="3" height="1"/><rect x="19" y="33" width="1" height="1"/><rect x="21" y="33" width="1" height="1"/><rect x="24" y="33" width="3" height="1"/><rect x="30" y="33" width="1" height="1"/><rect x="32" y="33" width="1" height="1"/><rect x="35" y="33" width="1" height="1"/><rect x="39" y="33" width="1" height="1"/><rect x="41" y="33" width="1" height="1"/><rect x="3" y="34" width="1" height="1"/><rect x="6" y="34" width="1" height="1"/><rect x="8" y="34" width="2" height="1"/><rect x="13" y="34" width="2" height="1"/><rect x="18" y="34" width="4" height="1"/><rect x="23" y="34" width="1" height="1"/><rect x="25" y="34" width="2" height="1"/><rect x="29" y="34" width="3" height="1"/><rect x="42" y="34" width="4" height="1"/><rect x="5" y="35" width="1" height="1"/><rect x="7" y="35" width="2" height="1"/><rect x="10" y="35" width="2" height="1"/><rect x="14" y="35" width="1" height="1"/><rect x="17" y="35" width="1" height="1"/><rect x="19" y="35" width="1" height="1"/><rect x="21" y="35" width="1" height="1"/><rect x="23" y="35" width="1" height="1"/><rect x="27" y="35" width="1" height="1"/><rect x="29" y="35" width="1" height="1"/><rect x="33" y="35" width="2" height="1"/><rect x="36" y="35" width="2" height="1"/><rect x="43" y="35" width="2" height="1"/><rect x="2" y="36" width="4" height="1"/><rect x="9" y="36" width="2" height="1"/><rect x="16" y="36" width="5" height="1"/><rect x="22" y="36" width="9" height="1"/><rect x="33" y="36" width="1" height="1"/><rect x="36" y="36" width="2" height="1"/><rect x="39" y="36" width="1" height="1"/><rect x="41" y="36" width="1" height="1"/><rect x="43" y="36" width="3" height="1"/><rect x="1" y="37" width="1" height="1"/><rect x="4" y="37" width="2" height="1"/><rect x="7" y="37" width="1" height="1"/><rect x="9" y="37" width="1" height="1"/><rect x="12" y="37" width="1" height="1"/><rect x="15" y="37" width="3" height="1"/><rect x="19" y="37" width="1" height="1"/><rect x="21" y="37" width="5" height="1"/><rect x="27" y="37" width="1" height="1"/><rect x="30" y="37" width="1" height="1"/><rect x="32" y="37" width="1" height="1"/><rect x="37" y="37" width="5" height="1"/><rect x="9" y="38" width="1" height="1"/><rect x="13" y="38" width="3" height="1"/><rect x="19" y="38" width="1" height="1"/><rect x="21" y="38" width="1" height="1"/><rect x="25" y="38" width="7" height="1"/><rect x="33" y="38" width="2" height="1"/><rect x="36" y="38" width="2" height="1"/><rect x="41" y="38" width="3" height="1"/><rect x="45" y="38" width="1" height="1"/><rect x="1" y="39" width="7" height="1"/><rect x="11" y="39" width="2" height="1"/><rect x="19" y="39" width="3" height="1"/><rect x="23" y="39" width="1" height="1"/><rect x="25" y="39" width="1" height="1"/><rect x="28" y="39" width="1" height="1"/><rect x="30" y="39" width="1" height="1"/><rect x="32" y="39" width="6" height="1"/><rect x="39" y="39" width="1" height="1"/><rect x="41" y="39" width="1" height="1"/><rect x="43" y="39" width="2" height="1"/><rect x="1" y="40" width="1" height="1"/><rect x="7" y="40" width="1" height="1"/><rect x="9" y="40" width="5" height="1"/><rect x="15" y="40" width="1" height="1"/><rect x="17" y="40" width="1" height="1"/><rect x="20" y="40" width="2" height="1"/><rect x="25" y="40" width="2" height="1"/><rect x="28" y="40" width="2" height="1"/><rect x="31" y="40" width="3" height="1"/><rect x="36" y="40" width="2" height="1"/><rect x="41" y="40" width="4" height="1"/><rect x="1" y="41" width="1" height="1"/><rect x="3" y="41" width="3" height="1"/><rect x="7" y="41" width="1" height="1"/><rect x="9" y="41" width="1" height="1"/><rect x="11" y="41" width="4" height="1"/><rect x="18" y="41" width="1" height="1"/><rect x="21" y="41" width="7" height="1"/><rect x="30" y="41" width="1" height="1"/><rect x="32" y="41" width="1" height="1"/><rect x="34" y="41" width="1" height="1"/><rect x="36" y="41" width="7" height="1"/><rect x="1" y="42" width="1" height="1"/><rect x="3" y="42" width="3" height="1"/><rect x="7" y="42" width="1" height="1"/><rect x="9" y="42" width="1" height="1"/><rect x="11" y="42" width="3" height="1"/><rect x="16" y="42" width="1" height="1"/><rect x="19" y="42" width="1" height="1"/><rect x="23" y="42" width="1" height="1"/><rect x="25" y="42" width="1" height="1"/><rect x="29" y="42" width="3" height="1"/><rect x="33" y="42" width="1" height="1"/><rect x="38" y="42" width="2" height="1"/><rect x="41" y="42" width="2" height="1"/><rect x="45" y="42" width="1" height="1"/><rect x="1" y="43" width="1" height="1"/><rect x="3" y="43" width="3" height="1"/><rect x="7" y="43" width="1" height="1"/><rect x="9" y="43" width="1" height="1"/><rect x="11" y="43" width="4" height="1"/><rect x="19" y="43" width="4" height="1"/><rect x="24" y="43" width="1" height="1"/><rect x="27" y="43" width="1" height="1"/><rect x="29" y="43" width="1" height="1"/><rect x="32" y="43" width="1" height="1"/><rect x="34" y="43" width="4" height="1"/><rect x="42" y="43" width="1" height="1"/><rect x="44" y="43" width="1" height="1"/><rect x="1" y="44" width="1" height="1"/><rect x="7" y="44" width="1" height="1"/><rect x="12" y="44" width="3" height="1"/><rect x="16" y="44" width="4" height="1"/><rect x="21" y="44" width="1" height="1"/><rect x="31" y="44" width="1" height="1"/><rect x="33" y="44" width="1" height="1"/><rect x="37" y="44" width="2" height="1"/><rect x="41" y="44" width="3" height="1"/><rect x="1" y="45" width="7" height="1"/><rect x="9" y="45" width="3" height="1"/><rect x="14" y="45" width="3" height="1"/><rect x="19" y="45" width="1" height="1"/><rect x="23" y="45" width="6" height="1"/><rect x="30" y="45" width="3" height="1"/><rect x="36" y="45" width="1" height="1"/><rect x="39" y="45" width="1" height="1"/><rect x="41" y="45" width="1" height="1"/><rect x="44" y="45" width="1" height="1"/></g></svg></div>
+        <div class="qr-title" data-i18n="qr_title">手机相机扫码 · 直连下载 APK</div>
+        <div class="qr-sub" data-i18n="qr_sub">永久指向最新正式签名版安装包（免登录、零限速）</div>
+      </div>
+    </section>
+
+    <h2 class="section-title" data-i18n="sec_demos">核心功能实机动态演示</h2>
+    <div class="gif-grid">
+      <div class="gif-card">
+        <img src="./assets/gifs/01_live_coach_focus_ev.gif" alt="Live Composition Coach" loading="lazy" />
+        <div class="gif-cap"><span data-i18n="g1_t">01 · 实时光学机位导拍</span><span class="gif-sub" data-i18n="g1_s">黄金螺旋、触控小太阳 EV 与 AE/AF 锁</span></div>
+      </div>
+      <div class="gif-card">
+        <img src="./assets/gifs/02_ai_auto_director.gif" alt="AI Auto Director" loading="lazy" />
+        <div class="gif-cap"><span data-i18n="g2_t">02 · AI 自动拍掌镜</span><span class="gif-sub" data-i18n="g2_s">自动变焦防抖抓拍与精选成片匣</span></div>
+      </div>
+      <div class="gif-card">
+        <img src="./assets/gifs/03_outline_color_steal.gif" alt="Outline and Color Match" loading="lazy" />
+        <div class="gif-cap"><span data-i18n="g3_t">03 · 任意图拆轮廓+仿色</span><span class="gif-sub" data-i18n="g3_s">相册美照离线提取线框与胶片色调</span></div>
+      </div>
+      <div class="gif-card">
+        <img src="./assets/gifs/04_optical_studio_beauty.gif" alt="AgX Film and Beauty 3.0" loading="lazy" />
+        <div class="gif-cap"><span data-i18n="g4_t">04 · 10款 AgX 胶片与美颜 3.0</span><span class="gif-sub" data-i18n="g4_s">保留真实毛孔匀肤与 1/3 档曝光标尺</span></div>
+      </div>
+      <div class="gif-card">
+        <img src="./assets/gifs/05_dual_phone_gesture.gif" alt="Dual Phone P2P and Gesture" loading="lazy" />
+        <div class="gif-cap"><span data-i18n="g5_t">05 · 双机同屏与比耶快门</span><span class="gif-sub" data-i18n="g5_s">零流量副屏监看与远距手势 3 秒自拍</span></div>
+      </div>
+    </div>
+
+    <h2 class="section-title" data-i18n="sec_install">30 秒直装与安全校验指南</h2>
+    <div class="steps-grid">
+      <div class="info-card">
+        <h3 data-i18n="s1_t">STEP 01 · 下载并允许浏览器安装</h3>
+        <p data-i18n="s1_d">在 Android 手机浏览器点击上方下载按钮或扫码获取 APK，下载完成后点开文件，按系统提示开启「允许来自此来源的应用」。</p>
+      </div>
+      <div class="info-card">
+        <h3 data-i18n="s2_t">STEP 02 · 若遇 Play Protect 首次提示</h3>
+        <p data-i18n="s2_d">由于采用独立开发者 4096-bit 离线密钥首发直装，若系统弹出「未知应用扫描提示」，点击「更多详情 → 仍要安装」即可正常完成安装。</p>
+      </div>
+      <div class="info-card">
+        <h3 data-i18n="s3_t">STEP 03 · 5 语种切换与零服务器隐私</h3>
+        <p data-i18n="s3_d">首次启动右上角或「智拍」面板底部可一键切换简/繁/英/日/韩 5 种语言。应用无任何后台服务器，照片与人脸几何点 100% 留在本机。</p>
+      </div>
+    </div>
+
+    <div class="hash-box">
+      <div><strong>Signed APK File:</strong> FrameCoach-v1.8.0-build51-arm64-release-signed.apk (175.2 MB)</div>
+      <div><strong>APK SHA-256:</strong> 58d4c6967a0bda9e979a0153bf8cecbb8dac6e5c2ee6db2dd206e64e0257839c</div>
+      <div><strong>4096-bit RSA Signing Cert SHA-256:</strong> 9F:DA:70:31:7E:B7:A7:7D:34:74:8A:9E:CF:F4:37:BC:75:B4:88:20:A2:4C:02:98:4F:87:65:53:70:B8:09:99</div>
+    </div>
+
+    <footer>
+      <div>© 2026 FrameCoach (<code>io.github.pggpgg.framecoach</code>) · 100% On-Device Optical &amp; Color Science</div>
+      <div class="footer-links">
+        <a href="./privacy-policy.html" data-i18n="nav_privacy">隐私政策与开源许可 (Privacy Policy)</a>
+        <a href="https://github.com/pgg-pgg/framecoach-releases/releases/tag/v1.8.0">GitHub Releases</a>
+        <a href="https://github.com/pgg-pgg/framecoach-releases/issues" data-i18n="nav_issues">问题反馈 (Issues)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    var I18N = {
+      'zh-CN': {
+        badge_privacy: '100% 端侧离线 · 零广告 · 免费',
+        hero_title: '纯粹取景，拍出克制的 35mm 光影感。',
+        hero_lead: '把手机变成旁轴光学取景器与随身 AI 摄影导演：0.618 黄金螺旋实时导拍、10 款徕卡 AgX 胶片显影、导入任意美照拆轮廓+一键仿色、保留毛孔的美颜 3.0 与零流量双机无线同屏。',
+        btn_apk: '直接下载 Android 正式版 APK (175.2 MB)',
+        btn_obtainium: '接入 Obtainium 自动更新',
+        obtainium_hint: '未安装 Obtainium？可先免费装 ',
+        obtainium_hint2: '，即可像应用商店一样自动接收后续版本推送 · ',
+        qr_title: '手机相机扫码 · 直连下载 APK',
+        qr_sub: '永久指向最新正式签名版安装包（免登录、零限速）',
+        sec_demos: '核心功能实机动态演示',
+        g1_t: '01 · 实时光学机位导拍', g1_s: '黄金螺旋、触控小太阳 EV 与 AE/AF 锁',
+        g2_t: '02 · AI 自动拍掌镜', g2_s: '自动变焦防抖抓拍与精选成片匣',
+        g3_t: '03 · 任意图拆轮廓+仿色', g3_s: '相册美照离线提取线框与胶片色调',
+        g4_t: '04 · 10款 AgX 胶片与美颜 3.0', g4_s: '保留真实毛孔匀肤与 1/3 档曝光标尺',
+        g5_t: '05 · 双机同屏与比耶快门', g5_s: '零流量副屏监看与远距手势 3 秒自拍',
+        sec_install: '30 秒直装与安全校验指南',
+        s1_t: 'STEP 01 · 下载并允许浏览器安装',
+        s1_d: '在 Android 手机浏览器点击上方下载按钮或扫码获取 APK，下载完成后点开文件，按系统提示开启「允许来自此来源的应用」。',
+        s2_t: 'STEP 02 · 若遇系统未知应用提示',
+        s2_d: '由于采用独立开发者 4096-bit 密钥首发直装，若系统或 Play Protect 弹出首次未知应用提示，点击「更多详情 → 仍要安装」即可完成安装。',
+        s3_t: 'STEP 03 · 5 语种切换与零服务器隐私',
+        s3_d: '首次启动右上角或「智拍」面板底部可一键切换简/繁/英/日/韩 5 种语言。应用无任何后台服务器，照片与人脸几何点 100% 留在本机。',
+        nav_privacy: '隐私政策与开源许可',
+        nav_issues: '问题反馈 (Issues)'
+      },
+      'zh-TW': {
+        badge_privacy: '100% 本機離線 · 零廣告 · 免費',
+        hero_title: '純粹取景，拍出克制的 35mm 光影感。',
+        hero_lead: '將手機化為旁軸光學取景器與隨身 AI 攝影導演：0.618 黃金螺旋即時導拍、10 款徠卡 AgX 膠片沖印、匯入照片拆輪廓+一鍵仿色、保留毛孔的美顏 3.0 與免流量雙機無線同屏。',
+        btn_apk: '直接下載 Android 正式版 APK (175.2 MB)',
+        btn_obtainium: '接入 Obtainium 自動更新',
+        obtainium_hint: '尚未安裝 Obtainium？可先免費安裝 ',
+        obtainium_hint2: '，即可像應用商店一樣自動接收後續版本更新 · ',
+        qr_title: '手機相機掃碼 · 直連下載 APK',
+        qr_sub: '永久指向最新正式簽章版安裝檔（免登入）',
+        sec_demos: '核心功能動態展示',
+        g1_t: '01 · 即時光學機位導拍', g1_s: '黃金螺旋、觸控太陽滑桿 EV 與 AE/AF 鎖',
+        g2_t: '02 · AI 自動拍智慧掌鏡', g2_s: '自動變焦防手震抓拍與精選成片匣',
+        g3_t: '03 · 任意圖拆輪廓+仿色', g3_s: '相簿美照離線提取線框與膠片色調',
+        g4_t: '04 · 10款 AgX 膠片與美顏 3.0', g4_s: '保留真實毛孔勻膚與 1/3 檔曝光標尺',
+        g5_t: '05 · 雙機同屏與比耶快門', g5_s: '零流量副屏監看與遠距手勢 3 秒自拍',
+        sec_install: '30 秒直裝與安全校驗指南',
+        s1_t: 'STEP 01 · 下載並允許瀏覽器安裝',
+        s1_d: '在 Android 手機點擊上方下載按鈕或掃碼取得 APK，下載後點開檔案並依系統提示開啟「允許來自此來源的應用程式」。',
+        s2_t: 'STEP 02 · 若遇 Play Protect 首次提示',
+        s2_d: '因採用獨立開發者 4096-bit 金鑰首發直裝，若彈出未知應用提示，點擊「更多詳情 → 仍要安裝」即可完成安裝。',
+        s3_t: 'STEP 03 · 5 語種切換與零伺服器隱私',
+        s3_d: '啟動頁右上角或「智拍」面板底部可一鍵切換繁/簡/英/日/韓 5 種語言。無任何後台伺服器，照片 100% 留在本機。',
+        nav_privacy: '隱私權政策與開源授權',
+        nav_issues: '問題回報 (Issues)'
+      },
+      'en': {
+        badge_privacy: '100% On-Device · Zero Ads · Free',
+        hero_title: 'Pure framing. Restrained 35mm film & light.',
+        hero_lead: 'Turn your phone into a tactile rangefinder viewfinder and on-device AI photography director: real-time 0.618 Golden Spiral coaching, 10 AgX film stocks, 1-click reference outline + color match, pore-preserving Beauty 3.0, and zero-data Dual-Phone live mirroring.',
+        btn_apk: 'Download Signed Android APK (175.2 MB)',
+        btn_obtainium: 'Auto-Update via Obtainium',
+        obtainium_hint: 'Want automatic updates? Install free ',
+        obtainium_hint2: ' first, then tap Auto-Update · ',
+        qr_title: 'Scan with Phone Camera to Install',
+        qr_sub: 'Direct HTTPS link to the latest signed arm64 release APK',
+        sec_demos: 'Live Feature Walkthroughs',
+        g1_t: '01 · Live Optical Director', g1_s: '0.618 Golden Spiral, inline sun EV & AE/AF Lock',
+        g2_t: '02 · AI Auto Photographer', g2_s: 'Auto prime focal zoom, blink guard & Best-Pick sheet',
+        g3_t: '03 · Outline + Color Match', g3_s: 'Extract vector guides & skin-safe film palettes offline',
+        g4_t: '04 · 10 AgX Films & Beauty 3.0', g4_s: 'Pore-preserving skin pyramid & 1/3-stop EV scale',
+        g5_t: '05 · Dual-Phone P2P & Gesture', g5_s: 'Zero-data secondary live monitor & V-sign shutter',
+        sec_install: '30-Second Direct Install & Verification',
+        s1_t: 'STEP 01 · Download & Allow Browser Install',
+        s1_d: 'Tap the download button on your Android phone (or scan the QR code), open the downloaded .apk, and toggle "Allow from this source" if prompted.',
+        s2_t: 'STEP 02 · First-Release Play Protect Prompt',
+        s2_d: 'Because FrameCoach is distributed directly with an independent 4096-bit RSA key, if Play Protect shows an unrecognized app notice, tap "More details → Install anyway".',
+        s3_t: 'STEP 03 · 5 Languages & Zero-Server Privacy',
+        s3_d: 'Switch instantly among English, Simplified/Traditional Chinese, Japanese, and Korean. Zero backend servers—your photos never leave your device.',
+        nav_privacy: 'Privacy Policy & Open-Source Licenses',
+        nav_issues: 'Feedback & Issues'
+      },
+      'ja': {
+        badge_privacy: '100% 端末内オフライン · 広告ゼロ · 無料',
+        hero_title: '純粋なフレーミング、静謐な 35mm フィルムの光。',
+        hero_lead: 'スマートフォンを光学レンジファインダー＆AIフォトディレクターへ。0.618黄金螺旋のリアルタイム構図ガイド、10種のAgXフィルム現像、写真からの輪郭＋色再現、毛穴を残す美肌エンジン3.0、通信量ゼロの2台ワイヤレスモニターを搭載。',
+        btn_apk: 'Android 署名済み APK をダウンロード (175.2 MB)',
+        btn_obtainium: 'Obtainium で自動更新を登録',
+        obtainium_hint: '自動アップデートを受け取るには無料の ',
+        obtainium_hint2: ' を入れてワンタップ登録 · ',
+        qr_title: 'スマホのカメラでQRスキャン直装',
+        qr_sub: '最新版の署名済み arm64 APK を直接ダウンロード',
+        sec_demos: '主要機能のライブデモ',
+        g1_t: '01 · リアルタイム構図コーチ', g1_s: '黄金螺旋・フォーカス太陽EV・AE/AFロック',
+        g2_t: '02 · AI オートディレクター', g2_s: '焦点距離自動切替・まばたき防止・ベスト選別',
+        g3_t: '03 · 写真から輪郭＋色再現', g3_s: '好きな写真からガイド線とフィルム色をオフライン抽出',
+        g4_t: '04 · 10種AgXフィルム＆美肌3.0', g4_s: '毛穴ディテール保持と1/3段アナログ露出目盛り',
+        g5_t: '05 · 2台ライブモニター＆ピース撮影', g5_s: '通信量ゼロP2Pサブ画面とジェスチャー3秒タイマー',
+        sec_install: '30秒インストール＆検証ガイド',
+        s1_t: 'STEP 01 · APKをダウンロードして許可',
+        s1_d: 'Android端末でダウンロードボタンを押すかQRを読み取り、APKを開いて「この提供元のアプリを許可」をオンにします。',
+        s2_t: 'STEP 02 · Playプロテクトの確認表示について',
+        s2_d: '独立開発者の4096-bit署名による直接配布のため、初回確認が出た場合は「詳細 → インストールする」をタップしてください。',
+        s3_t: 'STEP 03 · 5言語即時切替＆ゼロサーバー設計',
+        s3_d: '日本語・英語・中国語（簡/繁）・韓国語にワンタップ対応。開発者サーバーは一切なく、写真は端末内のみで処理されます。',
+        nav_privacy: 'プライバシーポリシーとライセンス',
+        nav_issues: 'フィードバック (Issues)'
+      },
+      'ko': {
+        badge_privacy: '100% 온디바이스 · 광고 제로 · 무료',
+        hero_title: '순수한 프레이밍, 절제된 35mm 필름의 빛.',
+        hero_lead: '스마트폰을 레인지파인더 광학 뷰파인더이자 AI 포토 디렉터로 바꿔보세요. 0.618 황금 나선 실시간 구도 코칭, 10종 AgX 필름 스톡, 사진 윤곽선+색감 복제, 모공을 살리는 뷰티 3.0 및 무데이터 듀얼폰 라이브 모니터를 제공합니다.',
+        btn_apk: 'Android 정식 서명 APK 다운로드 (175.2 MB)',
+        btn_obtainium: 'Obtainium 자동 업데이트 등록',
+        obtainium_hint: '자동 업데이트를 원하시면 무료 ',
+        obtainium_hint2: ' 앱 설치 후 자동 업데이트 버튼을 탭하세요 · ',
+        qr_title: '휴대폰 카메라 QR 스캔 즉시 설치',
+        qr_sub: '최신 정식 서명된 arm64 APK 직결 다운로드',
+        sec_demos: '핵심 기능 실시간 데모',
+        g1_t: '01 · 실시간 광학 구도 코칭', g1_s: '황금 나선, 초점 태양 EV 슬라이더 및 AE/AF 잠금',
+        g2_t: '02 · AI 자율 촬영 디렉터', g2_s: '자동 화각 조절, 눈감음 방지 및 베스트 컷 셀렉트',
+        g3_t: '03 · 사진 윤곽선+색감 복제', g3_s: '앨범 사진에서 가이드라인과 필름 색감 오프라인 추출',
+        g4_t: '04 · 10종 AgX 필름 & 뷰티 3.0', g4_s: '실제 피부결 보존 및 1/3 스톱 아날로그 노출 눈금',
+        g5_t: '05 · 듀얼폰 모니터 & 브이 셔터', g5_s: '데이터 제로 보조 화면 미러링 및 제스처 타이머',
+        sec_install: '30초 설치 및 보안 검증 안내',
+        s1_t: 'STEP 01 · APK 다운로드 및 출처 허용',
+        s1_d: 'Android 휴대폰에서 다운로드 버튼을 탭하거나 QR 코드를 스캔한 뒤 APK를 열고 "이 출처의 앱 허용"을 켜주세요.',
+        s2_t: 'STEP 02 · Play 프로텍트 안내 표시 시',
+        s2_d: '독립 개발자 4096-bit 서명 직접 배포판이므로 최초 알림이 뜨면 "세부정보 더보기 → 무시하고 설치"를 탭하면 정상 설치됩니다.',
+        s3_t: 'STEP 03 · 5개 국어 전환 & 무서버 프라이버시',
+        s3_d: '한국어, 영어, 중국어(간체/번체), 일본어 즉시 전환 지원. 개발자 서버가 없으며 모든 사진은 기기 내에서만 처리됩니다.',
+        nav_privacy: '개인정보처리방침 및 오픈소스',
+        nav_issues: '피드백 및 문의 (Issues)'
+      }
+    };
+
+    function setLang(code) {
+      if (!I18N[code]) code = 'en';
+      var dict = I18N[code];
+      document.querySelectorAll('[data-i18n]').forEach(function (el) {
+        var k = el.getAttribute('data-i18n');
+        if (dict[k]) el.textContent = dict[k];
+      });
+      document.querySelectorAll('.lang-btn').forEach(function (b) {
+        b.classList.toggle('active', b.getAttribute('data-lang') === code);
+      });
+      document.documentElement.lang = code;
+    }
+
+    (function init() {
+      var params = new URLSearchParams(window.location.search);
+      var raw = (params.get('lang') || navigator.language || 'zh-CN').toLowerCase();
+      if (raw.indexOf('zh-tw') === 0 || raw.indexOf('zh-hk') === 0 || raw.indexOf('zh-hant') === 0) setLang('zh-TW');
+      else if (raw.indexOf('zh') === 0) setLang('zh-CN');
+      else if (raw.indexOf('ja') === 0) setLang('ja');
+      else if (raw.indexOf('ko') === 0) setLang('ko');
+      else setLang('en');
+    })();
+  </script>
+</body>
+</html>
