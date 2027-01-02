@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FrameCoach · 一格摄影教练 — Official Download (v1.8.0)</title>
-  <meta name="description" content="Real-time AI composition coach, 10 AgX 35mm film stocks, pore-preserving Beauty 3.0 & Dual-Phone P2P monitor. 100% On-Device, Free & Zero Ads." />
+  <title>FrameCoach · 一格摄影教练 — iOS · Android · HarmonyOS NEXT Official Portal</title>
+  <meta name="description" content="Pure rangefinder AI camera across Android, iOS & HarmonyOS NEXT: Cross-OS Dual-Phone P2P monitor, reference outline + 1-click color match, Ultra HDR, Live Photo, iPhone 17 Camera Control, 10 AgX films, Beauty 3.0 & FC1 recipe codes. 100% On-Device, Free & Zero Ads." />
   <link rel="icon" type="image/png" href="./assets/icon-512x512.png" />
   <style>
     :root {
@@ -69,6 +69,49 @@
     }
     .pill.live { color: var(--mint); border-color: rgba(50, 215, 75, 0.28); }
     .pill.gold { color: var(--amber); border-color: rgba(245, 200, 66, 0.28); }
+    .pill.hos { color: #9fd3ff; border-color: rgba(159, 211, 255, 0.30); }
+    .os-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px;
+      margin-bottom: 10px;
+    }
+    .os-card {
+      background: var(--obsidian); border: 1px solid var(--border); border-radius: 18px;
+      padding: 18px 20px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .os-card.featured {
+      border-color: rgba(159, 211, 255, 0.36);
+      background: linear-gradient(180deg, rgba(24, 30, 38, 0.55) 0%, var(--obsidian) 100%);
+    }
+    .os-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .os-name { font-size: 15.5px; font-weight: 600; color: var(--ivory); }
+    .os-tag {
+      font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px;
+      border: 1px solid var(--border); color: var(--muted); white-space: nowrap;
+    }
+    .os-tag.live { color: var(--mint); border-color: rgba(50, 215, 75, 0.32); }
+    .os-tag.hos { color: #9fd3ff; border-color: rgba(159, 211, 255, 0.38); }
+    .os-tag.gold { color: var(--amber); border-color: rgba(245, 200, 66, 0.34); }
+    .os-desc { font-size: 13px; color: #c9c9d1; margin: 0; }
+    .os-meta { font-size: 11.5px; color: var(--muted); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .feature-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px;
+    }
+    .feat-card {
+      background: var(--obsidian); border: 1px solid var(--border); border-radius: 16px;
+      padding: 16px 18px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .feat-code {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.08em; color: var(--amber);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums;
+    }
+    .feat-card h3 { margin: 0; font-size: 14.5px; font-weight: 600; color: var(--ivory); }
+    .feat-card p { margin: 0; font-size: 13px; color: var(--muted); }
+    .v19-strip {
+      margin-top: 18px; padding: 14px 18px; border-radius: 14px;
+      background: var(--smoke); border: 1px solid rgba(245, 200, 66, 0.24);
+      font-size: 13px; color: #d8d8df;
+    }
+    .v19-strip strong { color: var(--amber); }
     h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.2; font-weight: 600; margin: 0 0 14px; letter-spacing: -0.02em; }
     .lead { font-size: 16px; color: #c9c9d1; margin: 0 0 26px; max-width: 580px; }
     .cta-group { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 16px; }
@@ -154,10 +197,11 @@
           <img class="app-icon" src="./assets/icon-512x512.png" alt="FrameCoach Icon" />
           <div>
             <div class="pill-row" style="margin-bottom:6px">
-              <span class="pill live">● v1.8.0 (Build 51)</span>
+              <span class="pill live">● v1.9.0 (Build 52)</span>
+              <span class="pill hos" data-i18n="badge_hos">纯血鸿蒙 HarmonyOS NEXT 原生端</span>
               <span class="pill gold" data-i18n="badge_privacy">100% 端侧离线 · 零广告</span>
             </div>
-            <div class="meta-note">Android 10+ (arm64-v8a) · Package <code>io.github.pggpgg.framecoach</code></div>
+            <div class="meta-note">Android 10+ · iOS 16+ · HarmonyOS 5.0+ (API 12+) · <code>io.github.pggpgg.framecoach</code></div>
           </div>
         </div>
 
@@ -180,7 +224,7 @@
           <span data-i18n="obtainium_hint">未安装 Obtainium？可先免费装 </span>
           <a href="https://github.com/ImranR98/Obtainium/releases/latest" target="_blank" rel="noopener">Obtainium App</a>
           <span data-i18n="obtainium_hint2">，即可像应用商店一样自动接收后续版本推送 · </span>
-          <a href="https://github.com/pgg-pgg/framecoach-releases/releases/tag/v1.8.0" target="_blank" rel="noopener">GitHub Release v1.8.0 →</a>
+          <a href="https://github.com/pgg-pgg/framecoach-releases/releases/latest" target="_blank" rel="noopener">GitHub Releases (v1.9.0) →</a>
         </div>
       </div>
 
@@ -190,6 +234,83 @@
         <div class="qr-sub" data-i18n="qr_sub">永久指向最新正式签名版安装包（免登录、零限速）</div>
       </div>
     </section>
+
+    <h2 class="section-title" data-i18n="sec_platforms">三端原生架构 · 全平台覆盖</h2>
+    <div class="os-grid">
+      <div class="os-card featured">
+        <div class="os-head">
+          <span class="os-name">HarmonyOS NEXT</span>
+          <span class="os-tag hos" data-i18n="os_hos_tag">纯血原生 · 提审收口</span>
+        </div>
+        <p class="os-desc" data-i18n="os_hos_desc">Stage 模型 ArkUI V2 零局部状态架构 + C++ NDK OpenGL ES 3.0（16KB 页对齐）同源着色器 + CoreVisionKit 离线识景与 149 组矢量轮廓。</p>
+        <div class="os-meta">io.github.pggpgg.framecoach.hos · API 12+</div>
+      </div>
+      <div class="os-card">
+        <div class="os-head">
+          <span class="os-name">Android</span>
+          <span class="os-tag live" data-i18n="os_and_tag">正式签名版直装</span>
+        </div>
+        <p class="os-desc" data-i18n="os_and_desc">Jetpack Compose + CameraX + GLES/EGL 离屏 FBO、API 34 Ultra HDR Gain Map、音量键快门，支持 APK 直装、Obtainium 与 Google Play / 小米通道。</p>
+        <div class="os-meta">io.github.pggpgg.framecoach · arm64-v8a</div>
+      </div>
+      <div class="os-card">
+        <div class="os-head">
+          <span class="os-name">iOS (iPhone)</span>
+          <span class="os-tag gold" data-i18n="os_ios_tag">SwiftUI + Metal</span>
+        </div>
+        <p class="os-desc" data-i18n="os_ios_desc">AVFoundation + Core Image/Metal 24MP 融合、iPhone 17 实体相机键（Camera Control）与滑轮、Display P3 HDR、胶片实况 Live Photo 及 LiDAR 散景。</p>
+        <div class="os-meta">iOS 16+ · Camera Control · Live Photo</div>
+      </div>
+    </div>
+
+    <div class="v19-strip">
+      <strong data-i18n="v19_label">v1.9.0 (Build 52) 全端新增亮点：</strong>
+      <span data-i18n="v19_note">跨操作系统双机无线同屏互通（iOS ↔ Android ↔ HarmonyOS 局域网 UDP 41891 / TCP 41892 + 手动 IP 直连）、暗房相册「长按对比原片（Before / After）」、以及可复制粘贴复刻的 FC1:... 胶片配方分享短码。</span>
+    </div>
+
+    <h2 class="section-title" data-i18n="sec_flagship">八大旗舰光学与导演能力</h2>
+    <div class="feature-grid">
+      <div class="feat-card">
+        <span class="feat-code">01 · CROSS-OS P2P</span>
+        <h3 data-i18n="f1_t">跨系统双机无线同屏帮拍</h3>
+        <p data-i18n="f1_d">iOS、Android 与鸿蒙免流量局域网直连（支持热点手动 IP），副屏实时查看构图光影并遥控快门与切胶片。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">02 · COLOR STEAL</span>
+        <h3 data-i18n="f2_t">任意网图拆轮廓 + 一键仿色</h3>
+        <p data-i18n="f2_d">导入相册或参考神图，100% 离线提取矢量轮廓线框并克隆冷暖分调，锁定 94% 原生肤色保护。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">03 · ULTRA HDR</span>
+        <h3 data-i18n="f3_t">Ultra HDR 发光照片</h3>
+        <p data-i18n="f3_d">Display P3 广色域协同 HDR Gain Map 增益图（iOS 辅助数据 / Android 14+），高光通透立体不死白。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">04 · LIVE PHOTO</span>
+        <h3 data-i18n="f4_t">胶片实况 Live Photo</h3>
+        <p data-i18n="f4_d">动态画面与静帧同步套用 AgX 胶片色彩与美颜 3.0，配对写入原生动态照片容器。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">05 · HARDWARE KEY</span>
+        <h3 data-i18n="f5_t">iPhone 17 实体相机键</h3>
+        <p data-i18n="f5_d">原生接入 AVCaptureEventInteraction 与系统焦距/影调拨轮；Android 支持音量键物理快门。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">06 · AGX & BEAUTY 3.0</span>
+        <h3 data-i18n="f6_t">10 款 AgX 胶片与美颜 3.0</h3>
+        <p data-i18n="f6_d">Leica LUX / 800T 青橙 / Acros 银盐等 10 款胶片基底，导向分频保留毛孔、祛瑕亮眼与脸颈同色。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">07 · DARKROOM</span>
+        <h3 data-i18n="f7_t">暗房洗印与长按对比原片</h3>
+        <p data-i18n="f7_d">画廊白框/暗房黑框/90s 石英日期戳、XPan 宽银幕画幅、0.618 地平线扶正精裁与洗印后 Before/After 对比。</p>
+      </div>
+      <div class="feat-card">
+        <span class="feat-code">08 · FC1 RECIPE</span>
+        <h3 data-i18n="f8_t">胶片配方分享短码</h3>
+        <p data-i18n="f8_d">带 FNV-1a 校验的 FC1:... 短码，小红书或聊天一键复制粘贴即可跨端精确复刻胶片参数与画幅。</p>
+      </div>
+    </div>
 
     <h2 class="section-title" data-i18n="sec_demos">核心功能实机动态演示</h2>
     <div class="gif-grid">
@@ -232,16 +353,17 @@
     </div>
 
     <div class="hash-box">
-      <div><strong>Signed APK File:</strong> FrameCoach-v1.8.0-build51-arm64-release-signed.apk (175.2 MB)</div>
-      <div><strong>APK SHA-256:</strong> 58d4c6967a0bda9e979a0153bf8cecbb8dac6e5c2ee6db2dd206e64e0257839c</div>
+      <div><strong>Signed Android APK (v1.9.0 Build 52):</strong> FrameCoach-v1.9.0-build52-arm64-release-signed.apk (175.2 MB)</div>
+      <div><strong>APK SHA-256:</strong> f9285443bfa963a92851c76b4301348bac90976a616d1dc3700aa7f71613d7cb</div>
+      <div><strong>HarmonyOS NEXT Signed APP (v1.9.0 Build 52):</strong> FrameCoach-v1.9.0-build52-harmonyos-release-signed.app (72.1 MB · SHA-256: c6447b2fdeb10ea22718b894e9c690fec5dd4f3d118087f767b48b59d77826c6)</div>
       <div><strong>4096-bit RSA Signing Cert SHA-256:</strong> 9F:DA:70:31:7E:B7:A7:7D:34:74:8A:9E:CF:F4:37:BC:75:B4:88:20:A2:4C:02:98:4F:87:65:53:70:B8:09:99</div>
     </div>
 
     <footer>
-      <div>© 2026 FrameCoach (<code>io.github.pggpgg.framecoach</code>) · 100% On-Device Optical &amp; Color Science</div>
+      <div>© 2026–2027 FrameCoach (<code>io.github.pggpgg.framecoach</code> / <code>.hos</code>) · Android · iOS · HarmonyOS NEXT</div>
       <div class="footer-links">
         <a href="./privacy-policy.html" data-i18n="nav_privacy">隐私政策与开源许可 (Privacy Policy)</a>
-        <a href="https://github.com/pgg-pgg/framecoach-releases/releases/tag/v1.8.0">GitHub Releases</a>
+        <a href="https://github.com/pgg-pgg/framecoach-releases/releases/latest">GitHub Releases</a>
         <a href="https://github.com/pgg-pgg/framecoach-releases/issues" data-i18n="nav_issues">问题反馈 (Issues)</a>
       </div>
     </footer>
@@ -250,15 +372,34 @@
   <script>
     var I18N = {
       'zh-CN': {
+        badge_hos: '纯血鸿蒙 HarmonyOS NEXT 原生端',
         badge_privacy: '100% 端侧离线 · 零广告 · 免费',
         hero_title: '纯粹取景，拍出克制的 35mm 光影感。',
-        hero_lead: '把手机变成旁轴光学取景器与随身 AI 摄影导演：0.618 黄金螺旋实时导拍、10 款徕卡 AgX 胶片显影、导入任意美照拆轮廓+一键仿色、保留毛孔的美颜 3.0 与零流量双机无线同屏。',
+        hero_lead: '把手机变成旁轴光学取景器与随身 AI 摄影导演：覆盖 Android、iOS 与纯血鸿蒙 HarmonyOS NEXT，集成跨系统双机无线同屏、任意网图拆轮廓+一键仿色、Ultra HDR 发光照片、胶片实况 Live Photo、10 款 AgX 胶片与美颜 3.0。',
         btn_apk: '直接下载 Android 正式版 APK (175.2 MB)',
         btn_obtainium: '接入 Obtainium 自动更新',
         obtainium_hint: '未安装 Obtainium？可先免费装 ',
         obtainium_hint2: '，即可像应用商店一样自动接收后续版本推送 · ',
         qr_title: '手机相机扫码 · 直连下载 APK',
         qr_sub: '永久指向最新正式签名版安装包（免登录、零限速）',
+        sec_platforms: '三端原生架构 · 全平台覆盖',
+        os_hos_tag: '纯血原生 · 提审收口',
+        os_hos_desc: 'Stage 模型 ArkUI V2 零局部状态架构 + C++ NDK OpenGL ES 3.0（16KB 页对齐）同源着色器 + CoreVisionKit 离线识景与 149 组矢量轮廓。',
+        os_and_tag: '正式签名版直装',
+        os_and_desc: 'Jetpack Compose + CameraX + GLES/EGL 离屏 FBO、API 34 Ultra HDR Gain Map、音量键快门，支持 APK 直装、Obtainium 与 Google Play / 小米通道。',
+        os_ios_tag: 'SwiftUI + Metal',
+        os_ios_desc: 'AVFoundation + Core Image/Metal 24MP 融合、iPhone 17 实体相机键（Camera Control）与滑轮、Display P3 HDR、胶片实况 Live Photo 及 LiDAR 散景。',
+        v19_label: 'v1.9.0 (Build 52) 全端新增亮点：',
+        v19_note: '跨操作系统双机无线同屏互通（iOS ↔ Android ↔ HarmonyOS 局域网 UDP 41891 / TCP 41892 + 手动 IP 直连）、暗房相册「长按对比原片（Before / After）」、以及可复制粘贴复刻的 FC1:... 胶片配方分享短码。',
+        sec_flagship: '八大旗舰光学与导演能力',
+        f1_t: '跨系统双机无线同屏帮拍', f1_d: 'iOS、Android 与鸿蒙免流量局域网直连（支持热点手动 IP），副屏实时查看构图光影并遥控快门与切胶片。',
+        f2_t: '任意网图拆轮廓 + 一键仿色', f2_d: '导入相册或参考神图，100% 离线提取矢量轮廓线框并克隆冷暖分调，锁定 94% 原生肤色保护。',
+        f3_t: 'Ultra HDR 发光照片', f3_d: 'Display P3 广色域协同 HDR Gain Map 增益图（iOS 辅助数据 / Android 14+），高光通透立体不死白。',
+        f4_t: '胶片实况 Live Photo', f4_d: '动态画面与静帧同步套用 AgX 胶片色彩与美颜 3.0，配对写入原生动态照片容器。',
+        f5_t: 'iPhone 17 实体相机键', f5_d: '原生接入 AVCaptureEventInteraction 与系统焦距/影调拨轮；Android 支持音量键物理快门。',
+        f6_t: '10 款 AgX 胶片与美颜 3.0', f6_d: 'Leica LUX / 800T 青橙 / Acros 银盐等 10 款胶片基底，导向分频保留毛孔、祛瑕亮眼与脸颈同色。',
+        f7_t: '暗房洗印与长按对比原片', f7_d: '画廊白框/暗房黑框/90s 石英日期戳、XPan 宽银幕画幅、0.618 地平线扶正精裁与洗印后 Before/After 对比。',
+        f8_t: '胶片配方分享短码', f8_d: '带 FNV-1a 校验的 FC1:... 短码，小红书或聊天一键复制粘贴即可跨端精确复刻胶片参数与画幅。',
         sec_demos: '核心功能实机动态演示',
         g1_t: '01 · 实时光学机位导拍', g1_s: '黄金螺旋、触控小太阳 EV 与 AE/AF 锁',
         g2_t: '02 · AI 自动拍掌镜', g2_s: '自动变焦防抖抓拍与精选成片匣',
@@ -276,15 +417,34 @@
         nav_issues: '问题反馈 (Issues)'
       },
       'zh-TW': {
+        badge_hos: '純血鴻蒙 HarmonyOS NEXT 原生端',
         badge_privacy: '100% 本機離線 · 零廣告 · 免費',
         hero_title: '純粹取景，拍出克制的 35mm 光影感。',
-        hero_lead: '將手機化為旁軸光學取景器與隨身 AI 攝影導演：0.618 黃金螺旋即時導拍、10 款徠卡 AgX 膠片沖印、匯入照片拆輪廓+一鍵仿色、保留毛孔的美顏 3.0 與免流量雙機無線同屏。',
+        hero_lead: '將手機化為旁軸光學取景器與隨身 AI 攝影導演：涵蓋 Android、iOS 與純血鴻蒙 HarmonyOS NEXT，整合跨系統雙機無線同屏、匯入美照拆輪廓+一鍵仿色、Ultra HDR 發光照片、膠片實況 Live Photo、10 款 AgX 膠片與美顏 3.0。',
         btn_apk: '直接下載 Android 正式版 APK (175.2 MB)',
         btn_obtainium: '接入 Obtainium 自動更新',
         obtainium_hint: '尚未安裝 Obtainium？可先免費安裝 ',
         obtainium_hint2: '，即可像應用商店一樣自動接收後續版本更新 · ',
         qr_title: '手機相機掃碼 · 直連下載 APK',
         qr_sub: '永久指向最新正式簽章版安裝檔（免登入）',
+        sec_platforms: '三端原生架構 · 全平台覆蓋',
+        os_hos_tag: '純血原生 · 提審收尾',
+        os_hos_desc: 'Stage 模型 ArkUI V2 零局部狀態架構 + C++ NDK OpenGL ES 3.0（16KB 頁對齊）同源著色器 + CoreVisionKit 離線識景與 149 組矢量輪廓。',
+        os_and_tag: '正式簽章版直裝',
+        os_and_desc: 'Jetpack Compose + CameraX + GLES/EGL 離屏 FBO、API 34 Ultra HDR Gain Map、音量鍵快門，支援 APK 直裝、Obtainium 與商店上架。',
+        os_ios_tag: 'SwiftUI + Metal',
+        os_ios_desc: 'AVFoundation + Core Image/Metal 24MP 融合、iPhone 17 實體相機鍵與滑輪、Display P3 HDR、膠片實況 Live Photo 及 LiDAR 散景。',
+        v19_label: 'v1.9.0 (Build 52) 全端新增亮點：',
+        v19_note: '跨作業系統雙機無線同屏互通（iOS ↔ Android ↔ HarmonyOS UDP 41891 / TCP 41892 + 手動 IP 直連）、暗房相簿「長按對比原片（Before / After）」、以及可複製貼上復刻的 FC1:... 膠片配方短碼。',
+        sec_flagship: '八大旗艦光學與導演能力',
+        f1_t: '跨系統雙機無線同屏幫拍', f1_d: 'iOS、Android 與鴻蒙免流量區域網路直連（支援熱點手動 IP），副屏即時查看構圖光影並遙控快門與切膠片。',
+        f2_t: '任意網圖拆輪廓 + 一鍵仿色', f2_d: '匯入相簿或參考美照，100% 離線提取矢量輪廓線框並複製冷暖分調，鎖定 94% 原生膚色保護。',
+        f3_t: 'Ultra HDR 發光照片', f3_d: 'Display P3 廣色域協同 HDR Gain Map 增益圖，高光通透立體不過曝。',
+        f4_t: '膠片實況 Live Photo', f4_d: '動態畫面與靜幀同步套用 AgX 膠片色彩與美顏 3.0，配對寫入原生動態照片容器。',
+        f5_t: 'iPhone 17 實體相機鍵', f5_d: '原生接入 AVCaptureEventInteraction 與系統焦距/影調撥輪；Android 支援音量鍵實體快門。',
+        f6_t: '10 款 AgX 膠片與美顏 3.0', f6_d: 'Leica LUX / 800T 青橙 / Acros 銀鹽等 10 款膠片基底，導向分頻保留毛孔、祛瑕亮眼與臉頸同色。',
+        f7_t: '暗房沖印與長按對比原片', f7_d: '畫廊白框/暗房黑框/90s 石英日期戳、XPan 寬銀幕畫幅、0.618 扶正精裁與沖印後 Before/After 對比。',
+        f8_t: '膠片配方分享短碼', f8_d: '帶 FNV-1a 校驗的 FC1:... 短碼，一鍵複製貼上即可跨端精確復刻膠片參數與畫幅。',
         sec_demos: '核心功能動態展示',
         g1_t: '01 · 即時光學機位導拍', g1_s: '黃金螺旋、觸控太陽滑桿 EV 與 AE/AF 鎖',
         g2_t: '02 · AI 自動拍智慧掌鏡', g2_s: '自動變焦防手震抓拍與精選成片匣',
@@ -302,15 +462,34 @@
         nav_issues: '問題回報 (Issues)'
       },
       'en': {
+        badge_hos: 'Native HarmonyOS NEXT Client',
         badge_privacy: '100% On-Device · Zero Ads · Free',
         hero_title: 'Pure framing. Restrained 35mm film & light.',
-        hero_lead: 'Turn your phone into a tactile rangefinder viewfinder and on-device AI photography director: real-time 0.618 Golden Spiral coaching, 10 AgX film stocks, 1-click reference outline + color match, pore-preserving Beauty 3.0, and zero-data Dual-Phone live mirroring.',
+        hero_lead: 'Turn your phone into a tactile rangefinder viewfinder and on-device AI director across Android, iOS & HarmonyOS NEXT—featuring cross-OS Dual-Phone P2P monitoring, 1-click outline + color match, Ultra HDR, Live Photo, 10 AgX film stocks, and Beauty 3.0.',
         btn_apk: 'Download Signed Android APK (175.2 MB)',
         btn_obtainium: 'Auto-Update via Obtainium',
         obtainium_hint: 'Want automatic updates? Install free ',
         obtainium_hint2: ' first, then tap Auto-Update · ',
         qr_title: 'Scan with Phone Camera to Install',
         qr_sub: 'Direct HTTPS link to the latest signed arm64 release APK',
+        sec_platforms: 'Three Native Platforms. One Optical Core.',
+        os_hos_tag: 'Native · Submission Final',
+        os_hos_desc: 'Stage ArkUI V2 zero-local-state architecture + C++ NDK OpenGL ES 3.0 (16KB page-aligned) shaders + CoreVisionKit offline vision & 149 vector guides.',
+        os_and_tag: 'Signed APK Live',
+        os_and_desc: 'Jetpack Compose + CameraX + offscreen GLES/EGL FBO, API 34 Ultra HDR Gain Map, volume-key shutter, direct APK, Obtainium & Play / Xiaomi ready.',
+        os_ios_tag: 'SwiftUI + Metal',
+        os_ios_desc: 'AVFoundation + Core Image/Metal 24MP fusion, iPhone 17 physical Camera Control sliders, Display P3 HDR, film-graded Live Photo & LiDAR bokeh.',
+        v19_label: 'New in v1.9.0 (Build 52):',
+        v19_note: 'Cross-OS Dual-Phone LAN interop (iOS ↔ Android ↔ HarmonyOS over UDP 41891 / TCP 41892 + manual IP), Darkroom hold-to-compare Before/After, and FNV-1a checksummed FC1:... recipe share codes.',
+        sec_flagship: 'Eight Flagship Optical & Director Capabilities',
+        f1_t: 'Cross-OS Dual-Phone P2P Monitor', f1_d: 'Zero-data LAN mirroring across iOS, Android & HarmonyOS (with hotspot IP direct connect), remote shutter & film switching.',
+        f2_t: 'Outline + 1-Click Color Match', f2_d: 'Import any reference photo to extract vector contours & clone split-toned palettes offline with a 94% skin-tone lock.',
+        f3_t: 'Ultra HDR Gain Map Photos', f3_d: 'Display P3 wide gamut paired with adaptive HDR Gain Maps so bright highlights glow naturally without clipping.',
+        f4_t: 'Film-Graded Live Photo', f4_d: 'Rolling clip and still keyframe share identical AgX film color science and Beauty 3.0 inside native Live Photo containers.',
+        f5_t: 'iPhone 17 Camera Control', f5_d: 'Native AVCaptureEventInteraction with system zoom/look pickers on iPhone; tactile physical volume shutter on Android.',
+        f6_t: '10 AgX Films & Beauty 3.0', f6_d: 'Leica LUX, 800T Cinema, Acros B&W and 7 more film stocks paired with pore-preserving guided pyramid Beauty 3.0.',
+        f7_t: 'Darkroom Frames & Before/After', f7_d: 'Gallery white/black EXIF borders, 90s quartz date stamp, XPan aspect mattes, 0.618 auto-level crop & hold-to-compare.',
+        f8_t: 'FC1 Film Recipe Share Codes', f8_d: 'Copy & paste compact FC1:... checksummed codes to reproduce custom film tones, borders & aspect ratios across OSes.',
         sec_demos: 'Live Feature Walkthroughs',
         g1_t: '01 · Live Optical Director', g1_s: '0.618 Golden Spiral, inline sun EV & AE/AF Lock',
         g2_t: '02 · AI Auto Photographer', g2_s: 'Auto prime focal zoom, blink guard & Best-Pick sheet',
@@ -328,15 +507,34 @@
         nav_issues: 'Feedback & Issues'
       },
       'ja': {
+        badge_hos: 'HarmonyOS NEXT ネイティブ対応',
         badge_privacy: '100% 端末内オフライン · 広告ゼロ · 無料',
         hero_title: '純粋なフレーミング、静謐な 35mm フィルムの光。',
-        hero_lead: 'スマートフォンを光学レンジファインダー＆AIフォトディレクターへ。0.618黄金螺旋のリアルタイム構図ガイド、10種のAgXフィルム現像、写真からの輪郭＋色再現、毛穴を残す美肌エンジン3.0、通信量ゼロの2台ワイヤレスモニターを搭載。',
+        hero_lead: 'Android・iOS・HarmonyOS NEXT の3大OSに対応した光学レンジファインダー＆AIフォトディレクター。クロスOS 2台ライブモニター、写真からの輪郭＋色再現、Ultra HDR、Live Photo、10種AgXフィルムと美肌3.0を搭載。',
         btn_apk: 'Android 署名済み APK をダウンロード (175.2 MB)',
         btn_obtainium: 'Obtainium で自動更新を登録',
         obtainium_hint: '自動アップデートを受け取るには無料の ',
         obtainium_hint2: ' を入れてワンタップ登録 · ',
         qr_title: 'スマホのカメラでQRスキャン直装',
         qr_sub: '最新版の署名済み arm64 APK を直接ダウンロード',
+        sec_platforms: '3大OSネイティブ構成・共通光学コア',
+        os_hos_tag: 'ネイティブ・審査最終',
+        os_hos_desc: 'Stageモデル ArkUI V2 ゼロローカル状態設計＋C++ NDK OpenGL ES 3.0（16KBページ整合）シェーダー＋149組のオフライン輪郭ガイド。',
+        os_and_tag: '署名済みAPK配信中',
+        os_and_desc: 'Jetpack Compose＋CameraX＋オフスクリーンFBO、API 34 Ultra HDR Gain Map、音量ボタンシャッター対応。',
+        os_ios_tag: 'SwiftUI + Metal',
+        os_ios_desc: 'AVFoundation＋Metal 24MP現像、iPhone 17 カメラコントロール操作、Display P3 HDR、Live Photo、LiDARボケ対応。',
+        v19_label: 'v1.9.0 (Build 52) 新機能：',
+        v19_note: 'iOS ↔ Android ↔ HarmonyOS クロスOS LAN直結モニター（UDP 41891 / TCP 41892＋手動IP）、暗室アルバム長押しBefore/After比較、FC1:... フィルムレシピ共有コード。',
+        sec_flagship: '8つのフラッグシップ光学＆ディレクター機能',
+        f1_t: 'クロスOS 2台ワイヤレスモニター', f1_d: 'iOS・Android・HarmonyOS間で通信量ゼロ直結。サブ画面から構図確認とリモート撮影・フィルム切替。',
+        f2_t: '写真から輪郭＋ワンタップ色再現', f2_d: '好きな写真からガイド線とトーンをオフライン抽出。94%肌色保護で自然な仕上がり。',
+        f3_t: 'Ultra HDR 発光写真', f3_d: 'Display P3広色域＋HDR Gain Mapにより、ハイライトを白飛びさせず立体的に描写。',
+        f4_t: 'フィルム現像 Live Photo', f4_d: '動画クリップと静止画に同一のAgXフィルム色彩と美肌3.0を同期適用。',
+        f5_t: 'iPhone 17 カメラコントロール', f5_d: 'AVCaptureEventInteractionによる物理ダイヤル操作。Androidは音量ボタンシャッターに対応。',
+        f6_t: '10種AgXフィルム＆美肌3.0', f6_d: 'ライカ調・800T青橙・銀塩モノクロなど10種と、毛穴を残す分周波美肌エンジン。',
+        f7_t: '暗室フレーム＆元画像比較', f7_d: 'ギャラリー白/黒枠、90年代日付印、XPan比率、0.618自動水平クロップと長押し比較。',
+        f8_t: 'FC1 フィルムレシピ共有コード', f8_d: 'チェックサム付きFC1:...短コードをコピー＆貼付して、OSを超えて色調と画幅を再現。',
         sec_demos: '主要機能のライブデモ',
         g1_t: '01 · リアルタイム構図コーチ', g1_s: '黄金螺旋・フォーカス太陽EV・AE/AFロック',
         g2_t: '02 · AI オートディレクター', g2_s: '焦点距離自動切替・まばたき防止・ベスト選別',
@@ -354,15 +552,34 @@
         nav_issues: 'フィードバック (Issues)'
       },
       'ko': {
+        badge_hos: 'HarmonyOS NEXT 네이티브 지원',
         badge_privacy: '100% 온디바이스 · 광고 제로 · 무료',
         hero_title: '순수한 프레이밍, 절제된 35mm 필름의 빛.',
-        hero_lead: '스마트폰을 레인지파인더 광학 뷰파인더이자 AI 포토 디렉터로 바꿔보세요. 0.618 황금 나선 실시간 구도 코칭, 10종 AgX 필름 스톡, 사진 윤곽선+색감 복제, 모공을 살리는 뷰티 3.0 및 무데이터 듀얼폰 라이브 모니터를 제공합니다.',
+        hero_lead: 'Android, iOS, HarmonyOS NEXT 3대 OS를 지원하는 레인지파인더 광학 카메라 & AI 포토 디렉터. 크로스 OS 듀얼폰 모니터, 윤곽선+색감 복제, Ultra HDR, Live Photo, 10종 AgX 필름 및 뷰티 3.0을 담았습니다.',
         btn_apk: 'Android 정식 서명 APK 다운로드 (175.2 MB)',
         btn_obtainium: 'Obtainium 자동 업데이트 등록',
         obtainium_hint: '자동 업데이트를 원하시면 무료 ',
         obtainium_hint2: ' 앱 설치 후 자동 업데이트 버튼을 탭하세요 · ',
         qr_title: '휴대폰 카메라 QR 스캔 즉시 설치',
         qr_sub: '최신 정식 서명된 arm64 APK 직결 다운로드',
+        sec_platforms: '3대 OS 네이티브 아키텍처 · 단일 광학 코어',
+        os_hos_tag: '네이티브 · 심사 마무리',
+        os_hos_desc: 'Stage 모델 ArkUI V2 무상태 설계 + C++ NDK OpenGL ES 3.0(16KB 정렬) 셰이더 + 오프라인 윤곽선 149종.',
+        os_and_tag: '서명 APK 배포 중',
+        os_and_desc: 'Jetpack Compose + CameraX + 오프스크린 FBO, API 34 Ultra HDR Gain Map, 볼륨 키 셔터 지원.',
+        os_ios_tag: 'SwiftUI + Metal',
+        os_ios_desc: 'AVFoundation + Metal 24MP 융합, iPhone 17 카메라 컨트롤, Display P3 HDR, Live Photo 및 LiDAR 보케 지원.',
+        v19_label: 'v1.9.0 (Build 52) 신규 기능:',
+        v19_note: 'iOS ↔ Android ↔ HarmonyOS 크로스 OS LAN 듀얼폰 연동(UDP 41891 / TCP 41892 + 수동 IP), 다크룸 길게 눌러 원본 비교(Before/After), FC1:... 필름 레시피 공유 코드.',
+        sec_flagship: '8대 핵심 광학 및 디렉터 기능',
+        f1_t: '크로스 OS 듀얼폰 무선 모니터', f1_d: 'iOS, Android, HarmonyOS 간 데이터 제로 직결 미러링 및 원격 셔터·필름 전환 지원.',
+        f2_t: '사진 윤곽선 + 원탭 색감 복제', f2_d: '앨범 사진에서 가이드선과 색감을 오프라인 추출하고 94% 피부톤 보호를 적용합니다.',
+        f3_t: 'Ultra HDR 발광 사진', f3_d: 'Display P3 광색역과 HDR Gain Map으로 하이라이트를 선명하고 입체감 있게 표현합니다.',
+        f4_t: '필름 Live Photo', f4_d: '움직이는 클립과 정지 사진에 동일한 AgX 필름 색감과 뷰티 3.0을 동기 적용합니다.',
+        f5_t: 'iPhone 17 카메라 컨트롤', f5_d: 'AVCaptureEventInteraction 물리 다이얼 연동 및 Android 볼륨 키 셔터를 지원합니다.',
+        f6_t: '10종 AgX 필름 & 뷰티 3.0', f6_d: '라이카 LUX, 800T 시네마, 아크로스 흑백 등 10종과 모공을 살리는 뷰티 3.0.',
+        f7_t: '다크룸 프레임 & 원본 비교', f7_d: '갤러리 화이트/블랙 프레임, 90년대 날짜 스탬프, XPan 비율, 0.618 수평 크롭 및 길게 눌러 비교.',
+        f8_t: 'FC1 필름 레시피 공유 코드', f8_d: '체크섬 검증 FC1:... 코드 복사·붙여넣기로 OS를 넘어 색감과 화면비를 정확히 복제합니다.',
         sec_demos: '핵심 기능 실시간 데모',
         g1_t: '01 · 실시간 광학 구도 코칭', g1_s: '황금 나선, 초점 태양 EV 슬라이더 및 AE/AF 잠금',
         g2_t: '02 · AI 자율 촬영 디렉터', g2_s: '자동 화각 조절, 눈감음 방지 및 베스트 컷 셀렉트',
