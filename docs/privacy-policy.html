@@ -177,12 +177,12 @@
       <h2>1. Camera, Face/Pose Landmarks &amp; Real-Time Processing</h2>
       <ul>
         <li><strong>Camera Stream:</strong> Your live camera feed is processed exclusively in volatile device memory (RAM/GPU) to render the 4:3 optical viewfinder, live composition blueprints, 10 AgX film color looks, and capture photos to your local system photo library when you press the shutter.</li>
-        <li><strong>Facial, Pose &amp; Hand Landmarks:</strong> On-device vision models (Apple Vision / Google MediaPipe) detect transient geometric coordinates in real time solely to power portrait framing guidance, natural Beauty Engine 3.0 skin/lighting retouching, anti-blink detection, and palm/V-sign gesture shutter. FrameCoach does <strong>not</strong> perform facial identity recognition, does <strong>not</strong> create biometric templates, and discards all coordinate buffers immediately after each video frame.</li>
+        <li><strong>Facial, Pose &amp; Hand Landmarks:</strong> On-device vision models (Apple Vision / Google MediaPipe / HarmonyOS CoreVisionKit) detect transient geometric coordinates in real time solely to power portrait framing guidance, natural Beauty Engine 3.0 skin/lighting retouching, anti-blink detection, and palm/V-sign gesture shutter. FrameCoach does <strong>not</strong> perform facial identity recognition, does <strong>not</strong> create biometric templates, and discards all coordinate buffers immediately after each video frame.</li>
       </ul>
 
       <h2>2. Photo Library &amp; Local Storage</h2>
       <ul>
-        <li>Photos you capture or re-grade in the Darkroom are saved directly to your device's system Photo Library (Android MediaStore / iOS PhotoKit).</li>
+        <li>Photos you capture or re-grade in the Darkroom are saved directly to your device's system Photo Library (Android MediaStore / iOS PhotoKit / HarmonyOS MediaLibraryKit).</li>
         <li>When you open the in-app Darkroom or use "Outline + Color Match", FrameCoach reads only the photos you grant permission to access on-device. No photos or metadata leave your phone.</li>
         <li>Camera preferences (selected film look, EV bias, aspect ratio, favorite sample IDs, and language choice) are stored locally in standard app preferences on your device.</li>
       </ul>
@@ -197,7 +197,7 @@
       <ul>
         <li>By default, FrameCoach runs 100% offline using its built-in On-Device Vision AI (Mode A).</li>
         <li>Only if you voluntarily enter your own third-party API Key (e.g., Google Gemini, OpenAI, or Qwen-VL) in <em>AI Scene Engine Settings</em> and enable Mode B will the app send a downsampled preview frame over encrypted HTTPS directly to the endpoint URL you configured to generate custom composition suggestions.</li>
-        <li>Your API Key is stored solely in isolated device storage (Android <code>noBackupFilesDir</code> / iOS Keychain), is excluded from cloud backups, is never sent to the developer, and can be permanently wiped at any time via the in-app <em>Clear Saved API Key</em> button.</li>
+        <li>Your API Key is stored solely in isolated device storage (Android <code>noBackupFilesDir</code> / iOS Keychain / HarmonyOS backup-excluded <code>framecoach_vlm_secret</code> preferences), is excluded from cloud backups, is never sent to the developer, and can be permanently wiped at any time via the in-app <em>Clear Saved API Key</em> button.</li>
       </ul>
 
       <h2>5. Data Retention, Deletion &amp; Children's Privacy</h2>
@@ -231,12 +231,12 @@
       <h2>1. 相机取景、人脸/姿态关键点与端侧实时处理</h2>
       <ul>
         <li><strong>相机画面流：</strong>实时取景画面仅在手机本地内存与 GPU 中即时渲染 4:3 光学取景器、构图辅助线与 10 款 AgX 胶片色彩；仅在你按下快门时将成片直接写入本机系统相册。</li>
-        <li><strong>人脸、人体姿态与手势几何点：</strong>本机离线视觉模型（Apple Vision / Google MediaPipe）仅在单帧内存中计算瞬时几何坐标，用于实时人像构图引导、美颜 3.0 肤质光影修饰、合影防眨眼检测及举掌/比耶手势快门。本应用<strong>不进行任何人脸身份识别</strong>、<strong>不提取或保存生物特征模板</strong>，每帧渲染完毕后立即释放内存。</li>
+        <li><strong>人脸、人体姿态与手势几何点：</strong>本机离线视觉模型（Apple Vision / Google MediaPipe / HarmonyOS CoreVisionKit）仅在单帧内存中计算瞬时几何坐标，用于实时人像构图引导、美颜 3.0 肤质光影修饰、合影防眨眼检测及举掌/比耶手势快门。本应用<strong>不进行任何人脸身份识别</strong>、<strong>不提取或保存生物特征模板</strong>，每帧渲染完毕后立即释放内存。</li>
       </ul>
 
       <h2>2. 系统相册读写与本地偏好存储</h2>
       <ul>
-        <li>拍摄与「暗房洗印 / 扶正精裁」产出的照片直接保存在你的手机系统相册（Android MediaStore / iOS PhotoKit）。</li>
+        <li>拍摄与「暗房洗印 / 扶正精裁」产出的照片直接保存在你的手机系统相册（Android MediaStore / iOS PhotoKit / HarmonyOS MediaLibraryKit）。</li>
         <li>当你打开内置「暗房相册」或使用「拆解跟拍 + 一键仿色」时，应用仅在本机读取你授权访问的照片，任何图像或 EXIF 信息均不会离开你的设备。</li>
         <li>胶片影调、曝光补偿、画幅比例、样片收藏与界面语言偏好仅保存在本机应用本地配置中。</li>
       </ul>
@@ -251,7 +251,7 @@
       <ul>
         <li>默认状态下，应用使用内置「方案 A：端侧原生语义引擎」100% 离线生成构图方案。</li>
         <li>仅当你在「双脑识景配置」中主动填入你自己的第三方多模态大模型 API Key（如 Google Gemini、OpenAI 或通义千问 VL）并开启方案 B 时，应用才会通过 HTTPS 加密连接直接向你配置的接口地址发送低分辨率缩略帧以获取场景构图建议。</li>
-        <li>你的 API Key 仅隔离保存在设备系统安全区（Android <code>noBackupFilesDir</code> / iOS Keychain，不参与云备份），绝不会发送给开发者，且随时可在应用内一键彻底清除。</li>
+        <li>你的 API Key 仅隔离保存在设备系统安全区（Android <code>noBackupFilesDir</code> / iOS Keychain / HarmonyOS 禁止云备份隔离区 <code>framecoach_vlm_secret</code>），绝不会发送给开发者，且随时可在应用内一键彻底清除。</li>
       </ul>
 
       <h2>5. 数据留存、删除与未成年人保护</h2>
